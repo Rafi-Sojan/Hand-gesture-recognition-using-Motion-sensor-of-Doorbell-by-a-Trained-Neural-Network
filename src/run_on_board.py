@@ -1,7 +1,7 @@
 """
 run_on_board.py -- every measurement for the model that is on the board right now.
 
-    python run_on_board.py --team 7 --port COM5
+    python src/run_on_board.py --team 7 --port COM5
 
 Run it once after uploading each model. It:
   1. reads INFO (which model, how big)

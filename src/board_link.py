@@ -1,10 +1,10 @@
 """
 board_link.py -- talk to the doorbell board (Assignments 3 and 4).
 
-    python board_link.py ports                       list serial ports
-    python board_link.py --port COM5 info            what model is on the board, and memory
-    python board_link.py --port COM5 send "PLACE psram"
-    python board_link.py --port COM5 send "BENCH n=200 cold=1"
+    python src/board_link.py ports                       list serial ports
+    python src/board_link.py --port COM5 info            what model is on the board, and memory
+    python src/board_link.py --port COM5 send "PLACE psram"
+    python src/board_link.py --port COM5 send "BENCH n=200 cold=1"
 
 From Python:
     from board_link import Board

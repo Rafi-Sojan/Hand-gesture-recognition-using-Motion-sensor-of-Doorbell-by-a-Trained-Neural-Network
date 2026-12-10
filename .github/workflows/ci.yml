@@ -1,0 +1,49 @@
+name: Project checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate source and notebook
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check Python syntax
+        run: python -m compileall --quiet src
+
+      - name: Validate notebook and project layout
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          notebook = Path("notebook/doorbell_gesture.ipynb")
+          json.loads(notebook.read_text(encoding="utf-8"))
+
+          required = [
+              "src/team_motion.py",
+              "src/board_link.py",
+              "src/run_on_board.py",
+              "src/export_model.py",
+              "src/doorbell_gesture/doorbell_gesture.ino",
+              "src/doorbell_gesture/mlp.h",
+              "src/doorbell_gesture/model.h",
+              "tests/.gitkeep",
+          ]
+          missing = [path for path in required if not Path(path).is_file()]
+          if missing:
+              raise SystemExit(f"Missing expected project files: {missing}")
+          PY

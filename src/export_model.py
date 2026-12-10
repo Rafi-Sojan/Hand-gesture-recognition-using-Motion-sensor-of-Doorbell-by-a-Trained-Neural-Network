@@ -1,10 +1,10 @@
 """
 export_model.py -- put one of your models into the board sketch.
 
-    python export_model.py model_float.npz
-    python export_model.py model_ptq8.npz
+    python src/export_model.py model_float.npz
+    python src/export_model.py model_ptq8.npz
 
-Writes doorbell_gesture/model.h. Then open doorbell_gesture/doorbell_gesture.ino and upload.
+Writes src/doorbell_gesture/model.h. Then open src/doorbell_gesture/doorbell_gesture.ino and upload.
 
 The .npz must hold (the notebook's save_float() and save_int() write exactly this):
   every model:   kind ("float" or "int8"), name, mu (6,), sd (6,)
@@ -38,7 +38,7 @@ def arr(name, a, ctype, per_line=16):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("model", help="the .npz your notebook saved")
-    ap.add_argument("--out", default=os.path.join("doorbell_gesture", "model.h"))
+    ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "doorbell_gesture", "model.h"))
     a = ap.parse_args()
     d = np.load(a.model, allow_pickle=False)
     for k in ("kind", "name", "mu", "sd"):
@@ -104,7 +104,7 @@ def main():
     open(a.out, "w").write("\n".join(h) + "\n")
     params = sum(W.size + W.shape[0] for W in Ws)
     print(f"wrote {a.out}: model '{name}', {summary}, layers {' -> '.join(map(str, sizes))}, {params:,} parameters")
-    print("now upload doorbell_gesture/doorbell_gesture.ino, then run run_on_board.py")
+    print("now upload src/doorbell_gesture/doorbell_gesture.ino, then run python src/run_on_board.py")
 
 
 if __name__ == "__main__":
