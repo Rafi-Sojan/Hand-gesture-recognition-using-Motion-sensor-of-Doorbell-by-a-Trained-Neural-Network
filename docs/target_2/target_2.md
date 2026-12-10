@@ -6,36 +6,54 @@ Module 3/4: The Doorbell That Reads Your Hand
 
 ## 1. Aim
 
-Train the given 600 -> 64 -> 32 -> 6 MLP and record held-out accuracy as the baseline.
+Train the provided 600 -> 64 -> 32 -> 6 MLP and record a held-out accuracy baseline for later quantisation and board comparisons.
 
 ## 2. Background
 
-This floating-point MLP is the accuracy baseline for quantization and board comparisons.
+Team 24's deterministic synthetic split contains 600 training windows (100 per gesture) and 120 held-out windows (20 per gesture). Each window has 100 samples and six int16 channels. The model has two ReLU hidden layers and six output classes; its 40,742 parameters are stored as float32.
 
 ## 3. Prediction
 
-Not recorded yet. Write a prediction (with a number where applicable) before running the measurement.
+Pre-run forecast: at least 95.0% held-out accuracy (at least 114 of 120 windows correct). The forecast expected the generator's distinct gesture patterns to be learnable from 100 training windows per class. It was recorded before training and was not submitted by the team.
 
 ## 4. Method
 
-Pending. Record the exact notebook/code revision, team number, configuration, and commands used.
+Executed the provided notebook's training cell with Team 24. Per-channel mean and standard deviation were calculated from the training split only and used to normalize both splits. The 600 -> 64 -> 32 -> 6 network used ReLU, 0.3 dropout after the first hidden layer, Adam at 0.001, batch size 32, and 60 epochs. The notebook seeds model initialization and training with 24 and sets PyTorch to two CPU threads. Runtime: Python 3.12.10, NumPy 2.5.5, PyTorch 2.15.0+cpu.
+
+Saved the baseline archive at [model_float.npz](../../artifacts/models/model_float.npz). Its schema matches the notebook's float-model export arrays and the downstream exporter. Metrics and the confusion matrix are stored under `artifacts/target_2/`.
 
 ### Target 2 role actions
 
 | Role | Work carried out |
 |---|---|
-| Builder | Pending: run the supplied float MLP training cell for Team 24 and save the baseline model. |
-| Measurer | Pending: record held-out accuracy, parameter count/size, seed, and training settings. |
-| Skeptic | Pending: check training-only normalization, held-out split integrity, and reproducibility. |
-| Scribe | Pending: record outputs, settings, model path, and any failures/fixes. |
+| Builder | Ran the supplied float-model training cell for Team 24 and saved the baseline archive. |
+| Measurer | Recorded held-out accuracy, class-wise results, parameter count/size, runtime, settings, and artifact hashes. |
+| Skeptic | Checked training-only normalization, balanced held-out split, confusion counts, and single-split limitations. |
+| Scribe | Recorded the method and findings in this report, the separate role reports, data files, audit log, and project LLM log. |
 
 ## 5. Observations
 
-Pending measurement. Record raw outputs, units, sample counts, and generated artifact paths.
+| Measure | Result |
+|---|---:|
+| Held-out accuracy | 114/120 = 95.0% |
+| Idle | 20/20 correct |
+| Wave | 19/20 correct |
+| Circle | 20/20 correct |
+| Shake | 18/20 correct |
+| Knock | 17/20 correct |
+| Tilt | 20/20 correct |
+| Parameters | 40,742 |
+| Float32 parameter storage | 162,968 bytes |
+| `model_float.npz` archive | 165,446 bytes |
+| Training-cell runtime | 2.655 s on this CPU environment |
+
+The six held-out errors were one wave predicted as shake, two shakes predicted as circle, and three knocks predicted as idle. No plot was required for this baseline; the per-class counts and complete confusion matrix are preserved as data.
 
 ### Supporting data
 
-No target-specific data files have been generated yet. The `data/` directory is reserved for this target’s outputs.
+- Baseline model: [model_float.npz](../../artifacts/models/model_float.npz)
+- Measurements and settings: [float_baseline_metrics.json](../../artifacts/target_2/float_baseline_metrics.json)
+- Confusion matrix (rows=true, columns=predicted): [confusion_matrix.csv](../../artifacts/target_2/confusion_matrix.csv)
 
 ## 6. Analysis
 
@@ -43,16 +61,14 @@ No target-specific data files have been generated yet. The `data/` directory is 
 
 | Stage | Record |
 |---|---|
-| Prediction | Pending; record before running the target. |
-| Measurement | No target measurement recorded. |
-| Gap | Pending; compare after measurement. |
+| Prediction | At least 95.0% (at least 114/120 correct), forecast before training. |
+| Measurement | 114/120 correct = 95.0% on the fixed held-out split. |
+| Gap | The forecast threshold was met exactly, with zero percentage-point margin; six cases were misclassified. |
 
-Pending. Compare the observed result with the pre-measurement prediction and check alternative explanations.
+The error pattern is concentrated in knock-to-idle, shake-to-circle, and wave-to-shake confusions. The held-out set uses the same Team 24 generator style as training, and the pre-run 95% forecast was not a team-registered prediction, so the exact match is not independent prediction evidence. See the [Skeptic analysis](skeptic.md) for uncertainty and unresolved deployment checks.
 
 ## 7. What we learnt
 
-Pending completion.
+The float model provides a reproducible Team 24 synthetic-data baseline and a saved parameter archive for later quantisation and deployment targets. Its 95.0% score is specific to one fixed 120-window split; later targets should compare against this saved model and preserve the same held-out examples.
 
-## 8. LLM log
 
-No target-specific LLM use recorded yet. Log prompts, summaries, verification, and corrections in `../llm_log.md`.

@@ -16,19 +16,19 @@ Role assignments and any rotation are recorded in [commitment_memo.md](commitmen
 
 ## 3. Prediction
 
-Target 1 has no advance prediction recorded. For each remaining target, write a prediction before running code or measurements. Numerical predictions must be separated from measured results.
+Target 1 has no advance prediction recorded. Target 2 had a pre-run forecast of at least 95.0%, recorded before training but not submitted by the team. Record a prediction before running each remaining target and keep numerical predictions separate from measurements.
 
 ## 4. Method
 
-Each target has a numbered `target_N.md` record with the reference report structure, linked `measurer.md` and `skeptic.md`, plus `plots/`, `data/`, and `audit_log.md`. The project-level evidence files remain in their target folders.
+Each target has a numbered `target_N.md` record with the reference report structure, linked `measurer.md` and `skeptic.md`, plus `plots/`, `data/`, and `audit_log.md`. Generated files live in the repository-level `artifacts/` folder, grouped by target; reusable model archives live in `artifacts/models/`.
 
 ### Project role actions
 
 | Role | Work carried out |
 |---|---|
-| Builder | Created the target documentation structure and completed the Target 1 plot artifact. |
-| Measurer | Recorded the Target 1 array shape, dtype, sample selection, and unit conversions; later measurements remain pending. |
-| Skeptic | Reviewed the Target 1 interpretations and documented evidence limits; later evidence reviews remain pending. |
+| Builder | Created the target documentation structure, completed the Target 1 plot, and trained/saved the Target 2 float baseline. |
+| Measurer | Recorded Target 1 sensor-window facts and Target 2 held-out accuracy, per-class errors, parameter count, and archive size. |
+| Skeptic | Reviewed evidence limits for Targets 1 and 2, including synthetic-data scope and held-out split handling. |
 | Scribe | Organized the nine target reports, role reports, plots/data folders, and audit records. |
 
 ## 5. Observations
@@ -36,7 +36,7 @@ Each target has a numbered `target_N.md` record with the reference report struct
 | Target | Status | Evidence |
 |---|---|---|
 | 1. The sensor | Complete | Team 24 synthetic plot and qualitative Q1 analysis. |
-| 2. The float model | Pending | No training output or baseline accuracy. |
+| 2. The float model | Complete | 95.0% (114/120) held-out accuracy; 40,742 parameters; [model](../artifacts/models/model_float.npz) and [metrics](../artifacts/target_2/float_baseline_metrics.json). |
 | 3. Your quantiser | Pending | Notebook TODOs remain. |
 | 4. How low can you go? | Pending | No PTQ results. |
 | 5. The rescue | Pending | No QAT results. |
@@ -45,11 +45,11 @@ Each target has a numbered `target_N.md` record with the reference report struct
 | 8. Faster maths | Pending | No kernel measurements. |
 | 9. The verdict | Pending | Requires earlier target measurements. |
 
-Target 1's training array had shape `(600, 100, 6)` and dtype `int16`. One example per gesture was plotted with the project's accelerometer and gyroscope conversions. No model accuracy, board latency, placement capacity, or kernel speed-up is available yet.
+Target 1 used one synthetic window per gesture. Target 2's float MLP reached 95.0% on 114 of 120 held-out windows and has 40,742 parameters; no board latency, placement capacity, or kernel speed-up is available yet.
 
 ### Supporting data
 
-Target 1 plot: [gestures.png](target_1/plots/gestures.png). Targets 2–9 have no generated data files yet.
+Target 1 plot: [gestures.png](../artifacts/target_1/gestures.png). Target 2 evidence: [model](../artifacts/models/model_float.npz), [metrics](../artifacts/target_2/float_baseline_metrics.json), and [confusion matrix](../artifacts/target_2/confusion_matrix.csv). Targets 3–9 have no generated data files yet.
 
 ## 6. Analysis
 
@@ -58,14 +58,15 @@ Target 1 plot: [gestures.png](target_1/plots/gestures.png). Targets 2–9 have n
 | Target | Prediction | Measurement | Gap |
 |---|---|---|---|
 | 1 | Not recorded before plotting. | Qualitative traces generated and inspected. | No pre-registered prediction gap can be calculated. |
-| 2-9 | Pending. | Pending. | Compare after each target is run. |
+| 2 | At least 95.0% (at least 114/120). | 114/120 = 95.0%. | Threshold met exactly; six errors. |
+| 3-9 | Pending. | Pending. | Compare after each target is run. |
 
 The report follows the reference repository's evidence style: link the data/plot, state settings and units, separate observation from interpretation, and preserve limitations in the Skeptic report and audit log.
 
 ## 7. What we learnt
 
-The Target 1 examples support qualitative descriptions of the supplied synthetic signals only. A single example per class does not show class variability or model generalization. Targets 2-9 remain open; no final deployment recommendation is supported yet.
+The Target 1 examples support qualitative descriptions of the supplied synthetic signals only. A single example per class does not show class variability or model generalization. Target 2 establishes the float baseline; Targets 3-9 remain open, so no final deployment recommendation is supported yet.
 
 ## 8. LLM log
 
-Project-wide prompts, response summaries, and verification notes are in [`llm_log.md`](llm_log.md). Target-specific use is noted in the applicable target report. Check assistant-supported claims against project outputs.
+Project-wide prompts, response summaries, and verification notes are in [`llm_log.md`](llm_log.md). Target-specific use is noted in the applicable target report. Check claims against project outputs.

@@ -1,0 +1,7 @@
+true\pred,idle,wave,circle,shake,knock,tilt
+idle,20,0,0,0,0,0
+wave,0,19,0,1,0,0
+circle,0,0,20,0,0,0
+shake,0,0,2,18,0,0
+knock,3,0,0,0,17,0
+tilt,0,0,0,0,0,20

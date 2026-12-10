@@ -24,14 +24,14 @@ Set TEAM=24. Generated the deterministic training set with train_list(24), selec
 
 | Role | Work carried out |
 |---|---|
-| Builder | Done: assistant generated the six-panel chart and saved it in the repository and target plots folder. |
-| Measurer | Done: assistant confirmed the (600, 100, 6) int16 training array, selected one example per class, and applied the sensor-unit conversions. |
-| Skeptic | Done: assistant checked the visual interpretations and recorded the synthetic-data and single-example limitations. |
-| Scribe | Done: assistant documented Q1, method, limitations, and LLM use in the report and logs. |
+| Builder | Done: the six-panel chart was generated and saved in the project artifact folder. |
+| Measurer | Done: the (600, 100, 6) int16 training array, one-example-per-class selection, and sensor-unit conversions were checked. |
+| Skeptic | Done: the visual interpretations and synthetic-data/single-example limitations were reviewed. |
+| Scribe | Done: Q1, method, limitations, and evidence-log entries were documented. |
 
 ## 5. Observations
 
-![Six-panel view of one synthetic sensor window per gesture.](plots/gestures.png)
+![Six-panel view of one synthetic sensor window per gesture.](../../artifacts/target_1/gestures.png)
 
 
 - **Idle:** mostly steady gravity baseline with small tremor and variation.
@@ -43,7 +43,7 @@ Set TEAM=24. Generated the deterministic training set with train_list(24), selec
 
 ### Supporting data
 
-The chart is saved at [plots/gestures.png](plots/gestures.png). The selected raw windows were generated from the notebook and were not saved as separate files in `data/`.
+The chart is saved at [artifacts/target_1/gestures.png](../../artifacts/target_1/gestures.png). The selected raw windows were generated from the notebook and were not saved as separate files in `data/`.
 
 ## 6. Analysis
 

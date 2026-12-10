@@ -1,8 +1,8 @@
 """
 export_model.py -- put one of your models into the board sketch.
 
-    python src/export_model.py model_float.npz
-    python src/export_model.py model_ptq8.npz
+    python src/export_model.py artifacts/models/model_float.npz
+    python src/export_model.py artifacts/models/model_ptq8.npz
 
 Writes src/doorbell_gesture/model.h. Then open src/doorbell_gesture/doorbell_gesture.ino and upload.
 

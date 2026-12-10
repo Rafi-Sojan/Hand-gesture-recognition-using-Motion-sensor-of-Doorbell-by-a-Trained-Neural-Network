@@ -22,7 +22,7 @@ jobs:
           python-version: "3.12"
 
       - name: Check Python syntax
-        run: python -m compileall --quiet src
+        run: python -m compileall -q src
 
       - name: Validate notebook and project layout
         run: |
@@ -42,6 +42,10 @@ jobs:
               "src/doorbell_gesture/mlp.h",
               "src/doorbell_gesture/model.h",
               "tests/.gitkeep",
+              "artifacts/target_1/gestures.png",
+              "artifacts/target_2/float_baseline_metrics.json",
+              "artifacts/target_2/confusion_matrix.csv",
+              "artifacts/models/model_float.npz",
           ]
           missing = [path for path in required if not Path(path).is_file()]
           if missing:

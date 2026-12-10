@@ -9,12 +9,13 @@ Run it once after uploading each model. It:
      once with every kernel the model can use (c; and for int8 also ansi and simd)
   3. puts the weights in flash, then SRAM, then PSRAM, and with every kernel times
      200 warm inferences and 100 cold ones (cache emptied before each)
-and saves everything in results_<model>.json for the notebook.
+and saves everything in artifacts/target_6/results_<model>.json for the notebook.
 """
 import argparse
 import json
 import sys
 import time
+from pathlib import Path
 
 import numpy as np
 
@@ -74,9 +75,12 @@ def main():
                 print(f"  {place:5s} {k:5s} {'cold' if cold else 'warm'}: {row['avg_us']:9.1f} us average "
                       f"(min {row['min_us']}, max {row['max_us']})")
     b.cmd("PLACE flash"); b.cmd("KERNEL c")
-    out = f"results_{name}.json"
-    json.dump(res, open(out, "w"), indent=1)
-    print(f"saved {out}")
+    repo_root = Path(__file__).resolve().parents[1]
+    outdir = repo_root / "artifacts" / "target_6"
+    outdir.mkdir(parents=True, exist_ok=True)
+    out = outdir / f"results_{name}.json"
+    out.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
+    print(f"saved {out.relative_to(repo_root)}")
 
 
 if __name__ == "__main__":

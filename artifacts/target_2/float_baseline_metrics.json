@@ -1,0 +1,135 @@
+{
+  "target": 2,
+  "team": 24,
+  "model": "float",
+  "architecture": [
+    600,
+    64,
+    32,
+    6
+  ],
+  "train_windows": 600,
+  "heldout_windows": 120,
+  "heldout_correct": 114,
+  "heldout_accuracy": 0.95,
+  "per_class": {
+    "idle": {
+      "correct": 20,
+      "total": 20,
+      "accuracy": 1.0
+    },
+    "wave": {
+      "correct": 19,
+      "total": 20,
+      "accuracy": 0.95
+    },
+    "circle": {
+      "correct": 20,
+      "total": 20,
+      "accuracy": 1.0
+    },
+    "shake": {
+      "correct": 18,
+      "total": 20,
+      "accuracy": 0.9
+    },
+    "knock": {
+      "correct": 17,
+      "total": 20,
+      "accuracy": 0.85
+    },
+    "tilt": {
+      "correct": 20,
+      "total": 20,
+      "accuracy": 1.0
+    }
+  },
+  "confusion_matrix_rows_true_columns_predicted": [
+    [
+      20,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      19,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      20,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      18,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0,
+      0,
+      17,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      20
+    ]
+  ],
+  "parameters": 40742,
+  "parameter_bytes_float32": 162968,
+  "model_file": "artifacts/models/model_float.npz",
+  "model_file_bytes": 165446,
+  "model_file_sha256": "ab77caef892ad9a7476caa77cf3700997fbd3bebd22c2a4a3c3c74c1b03c4ba8",
+  "epochs": 60,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "batch_size": 32,
+  "dropout_probability": 0.3,
+  "initialization_seed": 24,
+  "training_seed": 24,
+  "normalization": "Per-channel mean/std computed from the 600 training windows only.",
+  "training_seconds": 2.655,
+  "device": "CPU",
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "torch": "2.15.0+cpu",
+  "notebook_sha256": "71e5aa00f47ebf0620e2c645d4067ee6be24c6f079881064ee016e51b83dee9e",
+  "team_motion_sha256": "7ec82d15a99470bd58e0b886dc277fcd6b706efa6a89a9bcc94807950e1c2489",
+  "train_windows_per_class": {
+    "idle": 100,
+    "wave": 100,
+    "circle": 100,
+    "shake": 100,
+    "knock": 100,
+    "tilt": 100
+  },
+  "heldout_windows_per_class": {
+    "idle": 20,
+    "wave": 20,
+    "circle": 20,
+    "shake": 20,
+    "knock": 20,
+    "tilt": 20
+  },
+  "train_window_dtype": "int16",
+  "heldout_window_dtype": "int16"
+}

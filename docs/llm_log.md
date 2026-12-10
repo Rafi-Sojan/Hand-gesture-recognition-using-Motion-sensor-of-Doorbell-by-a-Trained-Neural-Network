@@ -4,3 +4,4 @@ Record each meaningful use of an LLM for this assignment. Keep the prompt, summa
 
 | Date | Target | Prompt / task | Response used | Verification or correction |
 |---|---|---|---|---|
+

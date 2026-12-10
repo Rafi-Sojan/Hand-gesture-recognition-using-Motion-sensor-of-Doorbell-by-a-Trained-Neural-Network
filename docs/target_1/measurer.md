@@ -13,7 +13,7 @@ Set TEAM=24. Generated the deterministic training set with train_list(24), selec
 
 ## 3. Plot-by-plot observations and interpretation
 
-[View `gestures.png`](plots/gestures.png)
+[View `gestures.png`](../../artifacts/target_1/gestures.png)
 
 ### 3.1 Idle
 

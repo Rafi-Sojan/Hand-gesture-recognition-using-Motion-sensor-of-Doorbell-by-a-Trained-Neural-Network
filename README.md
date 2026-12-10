@@ -27,6 +27,7 @@ The model will be deployed on ESP32-S3, the model weights shall be quantised the
 | `src/doorbell_gesture/` | ESP32-S3 sketch and inference headers | Runs the model on the board |
 | `src/board_link.py` | Serial board interface | Sends commands and streams sensor windows |
 | `src/run_on_board.py` | Board measurement runner | Records accuracy and timing results |
+| `artifacts/` | Generated plots, model archives, and measurements | Keeps reusable outputs grouped by target and model |
 | `tests/` | Automated test location | No test files are present yet |
 | `TEAMS.csv` | Team assignment list | Provides team numbers for the assignment |
 | `docs/` | Target reports and supporting evidence | Records progress and measurements |
@@ -39,7 +40,7 @@ The model will be deployed on ESP32-S3, the model weights shall be quantised the
    pip install numpy pyserial matplotlib torch jupyter
    ```
    The notebook also runs in **Google Colab** (upload it and the `team_motion.py` file from `src/`). Download the
-   `.npz` files it saves; the board steps need them on your laptop.
+   `.npz` files under `artifacts/models/`; the board steps need them on your laptop.
 2. Arduino IDE with **esp32 by Espressif Systems 3.x**. No extra library: ESP-NN comes with it.
 3. Open `src/doorbell_gesture/doorbell_gesture.ino`. In **Tools**, set:
    - Board: **ESP32S3 Dev Module**
@@ -58,11 +59,11 @@ The model will be deployed on ESP32-S3, the model weights shall be quantised the
 
 ## Targets
 
-From the repository root, open `notebook/doorbell_gesture.ipynb`, set `TEAM`, and work in order. Running from the root keeps generated models, results, and plots together. Questions marked **Q** go in
+From the repository root, open `notebook/doorbell_gesture.ipynb`, set `TEAM`, and work in order. Running from the root keeps generated plots, model archives, and board results under `artifacts/`. Questions marked **Q** go in
 your report.
 
 - [x] **1. The sensor.** Plot one window of each gesture and describe what you see.
-- [ ] **2. The float model** (given). An MLP, 600 -> 64 -> 32 -> 6, about 41,000 parameters.
+- [x] **2. The float model** (given). An MLP, 600 -> 64 -> 32 -> 6, about 41,000 parameters.
   Its accuracy is the baseline for everything after.
 - [ ] **3. Your quantiser** (TODOs 1 to 3). Symmetric per-tensor weights, calibrated activation
   ranges, an int32 bias, and an **integer-only forward pass**: the same maths the board runs.
@@ -72,13 +73,13 @@ your report.
   quantisation-aware training. One plot of PTQ and QAT against bits.
 - [ ] **6. Onto the board.** Four models: `float`, `ptq8`, `ptq2`, `qat2`. For each one:
   ```
-  python src/export_model.py model_ptq8.npz
+  python src/export_model.py artifacts/models/model_ptq8.npz
   (upload src/doorbell_gesture/doorbell_gesture.ino)
   python src/run_on_board.py --team <your team> --port <PORT>
   ```
   `src/run_on_board.py` streams your 120 test windows to the board as if they came from the
   sensor, records every answer, and runs all the timing experiments for tasks 7 and 8.
-  It saves `results_<model>.json`. You also check that the board gives the **same answers
+  It saves `artifacts/target_6/results_<model>.json`. You also check that the board gives the **same answers
   as your own `int_forward`**.
 - [ ] **7. Where does the model live?** The weights in **flash**, then copied to **internal SRAM**,
   then to **PSRAM**, each timed warm (cache full) and cold (cache emptied first). Which

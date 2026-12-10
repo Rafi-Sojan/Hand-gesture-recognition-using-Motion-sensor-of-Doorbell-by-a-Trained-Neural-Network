@@ -6,7 +6,7 @@ Module 3/4: The Doorbell That Reads Your Hand
 
 ## 1. Aim
 
-Export float, ptq8, ptq2, and qat2; stream 120 held-out windows; compare board answers with laptop int_forward; save results_<model>.json.
+Export float, ptq8, ptq2, and qat2; stream 120 held-out windows; compare board answers with laptop int_forward; save artifacts/target_6/results_<model>.json.
 
 ## 2. Background
 
