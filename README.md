@@ -28,7 +28,7 @@ The model will be deployed on ESP32-S3, the model weights shall be quantised the
 | `src/board_link.py` | Serial board interface | Sends commands and streams sensor windows |
 | `src/run_on_board.py` | Board measurement runner | Records accuracy and timing results |
 | `artifacts/` | Generated plots, model archives, and measurements | Keeps reusable outputs grouped by target and model |
-| `tests/` | Automated test location | No test files are present yet |
+| `tests/test_plot.py` | Target 3 and 4 plot/data generator and evidence check | Run `python tests/test_plot.py` to rebuild 13 figures and verify saved counts/confusions |
 | `TEAMS.csv` | Team assignment list | Provides team numbers for the assignment |
 | `docs/` | Target reports and supporting evidence | Records progress and measurements |
 ---
@@ -65,10 +65,10 @@ your report.
 - [x] **1. The sensor.** Plot one window of each gesture and describe what you see.
 - [x] **2. The float model** (given). An MLP, 600 -> 64 -> 32 -> 6, about 41,000 parameters.
   Its accuracy is the baseline for everything after.
-- [ ] **3. Your quantiser** (TODOs 1 to 3). Symmetric per-tensor weights, calibrated activation
+- [x] **3. Your quantiser** (TODOs 1 to 3). Symmetric per-tensor weights, calibrated activation
   ranges, an int32 bias, and an **integer-only forward pass**: the same maths the board runs.
   At 8 bits it must agree with the float model. If it does not, find the bug before going on.
-- [ ] **4. How low can you go?** PTQ at 8, 6, 4, 3 and 2-bit weights. Predict first, then measure.
+- [x] **4. How low can you go?** PTQ at 8, 6, 4, 3 and 2-bit weights. Predict first, then measure.
 - [ ] **5. The rescue** (TODO 4). `fake_quant` with the straight-through estimator, then
   quantisation-aware training. One plot of PTQ and QAT against bits.
 - [ ] **6. Onto the board.** Four models: `float`, `ptq8`, `ptq2`, `qat2`. For each one:

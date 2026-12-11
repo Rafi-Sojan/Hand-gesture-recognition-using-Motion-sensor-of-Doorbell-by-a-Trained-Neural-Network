@@ -1,0 +1,4 @@
+layer,activation,calibration_max_abs,heldout_max_abs,heldout_elements,heldout_above_calibration_range,heldout_above_range_percent,input_scale
+0,input,9.214908599853516,9.717730522155762,72000,9,0.0125,0.07255833595991135
+1,hidden 1 output,32.98832321166992,25.14911460876465,7680,0,0.0,0.2597505748271942
+2,hidden 2 output,38.05217742919922,33.562889099121094,3840,0,0.0,0.29962342977523804

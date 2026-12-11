@@ -1,0 +1,6 @@
+weight_bits,npz_archive_bytes,int8_weight_bytes,int32_bias_bytes,theoretical_packed_weight_bytes
+8,45296,40640,408,40640
+6,45296,40640,408,30480
+4,45296,40640,408,20320
+3,45296,40640,408,15240
+2,45296,40640,408,10160

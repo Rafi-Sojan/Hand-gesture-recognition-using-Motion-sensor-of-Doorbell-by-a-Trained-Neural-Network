@@ -1,0 +1,59 @@
+{
+  "team": 24,
+  "calibration_split": "training only",
+  "calibration_windows": 300,
+  "held_out_windows": 120,
+  "float_accuracy": 0.95,
+  "int8_accuracy": 0.9416666666666667,
+  "int8_correct": 113,
+  "float_prediction_agreement": 119,
+  "activation_max": [
+    9.214908599853516,
+    32.98832321166992,
+    38.05217742919922
+  ],
+  "layer_metrics": [
+    {
+      "bits": 8,
+      "layer": 0,
+      "input_scale": 0.07255833595991135,
+      "weight_scale": 0.002315310062840581,
+      "activation_max": 9.214908599853516,
+      "q_min": -117,
+      "q_max": 127,
+      "weight_error_max": 0.001157635124400258,
+      "weight_error_mean": 0.000577756785787642,
+      "bias_q_min": -1301,
+      "bias_q_max": 1261
+    },
+    {
+      "bits": 8,
+      "layer": 1,
+      "input_scale": 0.2597505748271942,
+      "weight_scale": 0.0034625197295099497,
+      "activation_max": 32.98832321166992,
+      "q_min": -127,
+      "q_max": 120,
+      "weight_error_max": 0.0017309468239545822,
+      "weight_error_mean": 0.0008571374346502125,
+      "bias_q_min": -336,
+      "bias_q_max": 461
+    },
+    {
+      "bits": 8,
+      "layer": 2,
+      "input_scale": 0.29962342977523804,
+      "weight_scale": 0.0042673759162425995,
+      "activation_max": 38.05217742919922,
+      "q_min": -127,
+      "q_max": 85,
+      "weight_error_max": 0.0021334439516067505,
+      "weight_error_mean": 0.001135998754762113,
+      "bias_q_min": -123,
+      "bias_q_max": 170
+    }
+  ],
+  "weight_count": 40640,
+  "int8_weight_bytes": 40640,
+  "artifact": "artifacts/models/model_ptq8.npz"
+}

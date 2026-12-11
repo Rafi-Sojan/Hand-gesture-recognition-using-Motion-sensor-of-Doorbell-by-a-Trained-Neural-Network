@@ -1,0 +1,120 @@
+{
+  "team": 24,
+  "calibration_windows": 300,
+  "held_out_windows": 120,
+  "float_accuracy": 0.95,
+  "prediction_floors": {
+    "8": 0.95,
+    "6": 0.9,
+    "4": 0.8,
+    "3": 0.6,
+    "2": 0.3
+  },
+  "results": [
+    {
+      "bits": 8,
+      "correct": 113,
+      "accuracy": 0.9416666666666667,
+      "float_agreement": 119,
+      "weight_count": 40640,
+      "qmax": 127,
+      "int8_weight_bytes": 40640,
+      "int8_weights_plus_int32_bias_bytes": 41048,
+      "theoretical_packed_weight_bytes": 40640,
+      "archive_bytes": 45296,
+      "model_file": "artifacts/models/model_ptq8.npz",
+      "per_class_correct": {
+        "idle": 20,
+        "wave": 19,
+        "circle": 20,
+        "shake": 17,
+        "knock": 17,
+        "tilt": 20
+      }
+    },
+    {
+      "bits": 6,
+      "correct": 114,
+      "accuracy": 0.95,
+      "float_agreement": 120,
+      "weight_count": 40640,
+      "qmax": 31,
+      "int8_weight_bytes": 40640,
+      "int8_weights_plus_int32_bias_bytes": 41048,
+      "theoretical_packed_weight_bytes": 30480,
+      "archive_bytes": 45296,
+      "model_file": "artifacts/models/model_ptq6.npz",
+      "per_class_correct": {
+        "idle": 20,
+        "wave": 19,
+        "circle": 20,
+        "shake": 18,
+        "knock": 17,
+        "tilt": 20
+      }
+    },
+    {
+      "bits": 4,
+      "correct": 110,
+      "accuracy": 0.9166666666666666,
+      "float_agreement": 114,
+      "weight_count": 40640,
+      "qmax": 7,
+      "int8_weight_bytes": 40640,
+      "int8_weights_plus_int32_bias_bytes": 41048,
+      "theoretical_packed_weight_bytes": 20320,
+      "archive_bytes": 45296,
+      "model_file": "artifacts/models/model_ptq4.npz",
+      "per_class_correct": {
+        "idle": 18,
+        "wave": 19,
+        "circle": 20,
+        "shake": 17,
+        "knock": 17,
+        "tilt": 19
+      }
+    },
+    {
+      "bits": 3,
+      "correct": 112,
+      "accuracy": 0.9333333333333333,
+      "float_agreement": 111,
+      "weight_count": 40640,
+      "qmax": 3,
+      "int8_weight_bytes": 40640,
+      "int8_weights_plus_int32_bias_bytes": 41048,
+      "theoretical_packed_weight_bytes": 15240,
+      "archive_bytes": 45296,
+      "model_file": "artifacts/models/model_ptq3.npz",
+      "per_class_correct": {
+        "idle": 16,
+        "wave": 19,
+        "circle": 20,
+        "shake": 19,
+        "knock": 19,
+        "tilt": 19
+      }
+    },
+    {
+      "bits": 2,
+      "correct": 69,
+      "accuracy": 0.575,
+      "float_agreement": 66,
+      "weight_count": 40640,
+      "qmax": 1,
+      "int8_weight_bytes": 40640,
+      "int8_weights_plus_int32_bias_bytes": 41048,
+      "theoretical_packed_weight_bytes": 10160,
+      "archive_bytes": 45296,
+      "model_file": "artifacts/models/model_ptq2.npz",
+      "per_class_correct": {
+        "idle": 14,
+        "wave": 17,
+        "circle": 5,
+        "shake": 9,
+        "knock": 15,
+        "tilt": 9
+      }
+    }
+  ]
+}

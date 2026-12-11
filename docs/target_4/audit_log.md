@@ -1,5 +1,10 @@
 # Audit Log — Target 4
 
-No work recorded yet.
 - **2026-12-10:** Reformatted Target 4 to the threshold-analysis mission-report layout and added separate Measurer/Skeptic reports; pending measurements remain unclaimed.
 - **2026-12-10:** Matched the report structure to the threshold-analysis reference: retained the eight numbered sections and role-action table, added supporting-data notes, and aligned separate Measurer/Skeptic report headers and role lines. No pending target measurements were presented as completed.
+- **2026-12-11:** Recorded pre-run accuracy thresholds for PTQ at 8, 6, 4, 3, and 2 bits before running the measurement; this analyst forecast was not submitted by the team.
+- **2026-12-11:** Ran PTQ using the Target 3 implementation on the same saved Team 24 model, calibration sample, and 120 held-out windows. Accuracy was 94.2%, 95.0%, 91.7%, 93.3%, and 57.5% at 8, 6, 4, 3, and 2 bits; saved five confusion matrices, measurement CSV/JSON, model archives, and an SVG accuracy plot.
+- **2026-12-11:** Exporter validation accepted all five model archives using temporary output headers. Archive size was 45,296 bytes at every bit width because weights remain int8; theoretical packed-weight byte counts were recorded separately and are not actual storage savings.
+- **2026-12-11:** Skeptic review checked per-class results, the non-monotonic 8/6-bit and 4/3-bit differences, same-split conditions, and the distinction between int8 container sizes and theoretical bit-packed sizes. No hardware measurements were performed.
+- **2026-12-11:** Extended Skeptic analysis with descriptive pooled Wilson intervals; they overlap for 8-, 6-, 4-, and 3-bit scores, so 6-bit is only the highest point estimate on this split. Recommended independent final evaluation, class-wise uncertainty tracking, Target 5 QAT, Target 6 board testing, and an actual packer before making memory-saving claims.
+- **2026-12-11:** Generated seven Target 4 comparison figures and supporting CSV/JSON data with `tests/test_plot.py`, which also reproduces saved-model predictions and checks recorded counts/confusion matrices. Embedded and interpreted the full plot set in the target report and Measurer report; updated the Skeptic review for class-wise outcomes, weight error, actual/theoretical storage, accuracy/agreement, and plot limitations.

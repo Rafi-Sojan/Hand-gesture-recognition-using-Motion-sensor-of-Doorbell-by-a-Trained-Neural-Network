@@ -1,5 +1,10 @@
 # Audit Log — Target 3
 
-No work recorded yet.
 - **2026-12-10:** Reformatted Target 3 to the threshold-analysis mission-report layout and added separate Measurer/Skeptic reports; pending measurements remain unclaimed.
 - **2026-12-10:** Matched the report structure to the threshold-analysis reference: retained the eight numbered sections and role-action table, added supporting-data notes, and aligned separate Measurer/Skeptic report headers and role lines. No pending target measurements were presented as completed.
+- **2026-12-11:** Recorded a pre-run analyst forecast for 8-bit PTQ accuracy, float prediction agreement, and the rounding error bound before running the quantizer; it was not submitted by the team.
+- **2026-12-11:** Implemented symmetric per-tensor weight quantisation, 300-training-window activation calibration, int32 bias quantisation, and int32 accumulation with float32 requantisation in the notebook. The first temporary cell harness stopped before target measurement because FLOAT_ACC was not initialized; set it from the reproduced float model and reran.
+- **2026-12-11:** Regenerated Team 24 training and held-out windows; training normalization matched the saved model exactly and the float confusion matrix matched Target 2. Measured 113/120 (94.2%) PTQ accuracy and 119/120 (99.2%) float top-1 agreement at 8 bits; saved layer metrics, model archive, and summary evidence.
+- **2026-12-11:** Skeptic review found one low-margin true-shake example changed from shake to knock (held-out sequence position 101, window ID 21). Scales, bias units, dtypes, and firmware requantisation order were checked; no board parity claim was made.
+- **2026-12-11:** Extended Skeptic review with descriptive Wilson intervals, the float32 requantisation caveat, and recommendations for calibration sensitivity, edge-case checks, an independent final split, and board-kernel comparison.
+- **2026-12-11:** Added `tests/test_plot.py` to regenerate Target 3/4 plot data, recompute saved-model predictions, and verify held-out counts/confusion matrices. Generated six Target 3 figures and CSV/JSON manifest under `artifacts/target_3/`; embedded and explained each figure in the target report. Updated Measurer and Skeptic analyses to review plotted accuracy/agreement, confusion, weight error, and calibration coverage.

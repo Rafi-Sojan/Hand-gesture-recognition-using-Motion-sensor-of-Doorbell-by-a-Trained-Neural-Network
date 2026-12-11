@@ -1,0 +1,17 @@
+{
+  "team": 24,
+  "calibration_windows": 300,
+  "held_out_windows": 120,
+  "plots": [
+    "artifacts/target_3/plots/weights_float_vs_ptq8.png",
+    "artifacts/target_3/plots/weight_error_vs_half_step.png",
+    "artifacts/target_3/plots/weight_error_distribution.png",
+    "artifacts/target_3/plots/activation_calibration_coverage.png",
+    "artifacts/target_3/plots/accuracy_and_agreement.png",
+    "artifacts/target_3/plots/confusion_float_vs_ptq8.png"
+  ],
+  "plot_data": [
+    "per_window_predictions.csv",
+    "activation_calibration_coverage.csv"
+  ]
+}

@@ -2,9 +2,9 @@
 
 **To:** Team 24 and the course instructor  
 **Subject:** Gesture-recognition targets, evidence, team commitments, and next gates  
-**Status:** Targets 1 and 2 are complete. Target 3 is next. Targets 3–9 and the GitHub-hosted workflow run remain pending.
+**Status:** Targets 1–4 have been measured. Target 5 is next. Targets 5–9 and the GitHub-hosted workflow run remain pending.
 
-This memo records the team's project commitments alongside the evidence gathered for the first two targets. Target 1 characterizes the supplied synthetic sensor signals. Target 2 establishes the float model's held-out baseline for later quantisation and board comparisons. These results support the coursework sequence; they do not establish physical-sensor performance or deployment readiness.
+This memo records the team's project commitments alongside the evidence gathered for the first four targets. Target 1 characterizes the supplied synthetic sensor signals. Target 2 establishes the float model's held-out baseline. Targets 3 and 4 compare integer-weight post-training quantisation with int32 accumulation at several weight widths on the same held-out split; hidden-layer requantisation uses float32 scaling in the plain C path. These results support the coursework sequence; they do not establish physical-sensor performance or board readiness.
 
 ### Project and team
 
@@ -25,6 +25,14 @@ The provided 600 → 64 → 32 → 6 MLP was trained on the Team 24 synthetic sp
 The float model has 40,742 float32 parameters (162,968 bytes); the exported [model archive](../artifacts/models/model_float.npz) is 165,446 bytes. Training took 2.655 seconds in the recorded CPU environment. The [baseline metrics](../artifacts/target_2/float_baseline_metrics.json) and [confusion matrix](../artifacts/target_2/confusion_matrix.csv) preserve the measurements and class counts; the [Target 2 report](target_2/target_2.md) records the training settings and analysis.
 
 This is a reproducible baseline on one fixed synthetic split, not an independent estimate of real-world accuracy. Training and held-out examples come from the same Team 24 generator style. The pre-run forecast was not submitted by the team, and the exact 95.0% match should not be treated as independent prediction evidence. Later targets should preserve this held-out split when comparing models.
+
+### Target 3 — quantisation and int32 inference path
+
+The 8-bit PTQ model scored 113/120 (94.2%) and matched the float model's top-1 answer on 119/120 windows (99.2%). The single changed answer was a low-margin shake classified as knock. The forecasted 95% accuracy floor was missed by one held-out example, while prediction agreement exceeded the 95% forecast. The 300-window activation calibration used training data only; layer scales, int32 biases, and per-layer weight errors are in the [quantisation evidence](../artifacts/target_3/quantization_summary.json). This host result does not verify board parity.
+
+### Target 4 — PTQ precision sweep
+
+Accuracy at 8, 6, 4, 3, and 2 bits was 94.2%, 95.0%, 91.7%, 93.3%, and 57.5%, respectively. The curve is not monotonic, and the 8-bit forecast floor was missed. Each saved NPZ archive is 45,296 bytes because the exporter keeps weights in int8 containers at every nominal precision. The smaller bit-packed counts are estimates only; no packed storage or board timing was measured. The [PTQ plot](../artifacts/target_4/ptq_accuracy.svg) and [results](../artifacts/target_4/ptq_results.csv) preserve the sweep.
 
 ### Team roles and target rotation
 
@@ -49,6 +57,6 @@ The separate team-wide role and commitment sign-off remains to be completed by t
 
 ### Principal risks and next gates
 
-Target 1's single-example plots do not establish class-wide variation. Target 2's 95.0% score is tied to one synthetic split and does not establish performance on physical sensor data or the ESP32-S3. Quantisation and board measurements must therefore retain the fixed held-out examples, record predictions before testing, and preserve the model version and settings used for each comparison.
+Target 1's single-example plots do not establish class-wide variation. Target 2–4 scores use one synthetic split and do not establish performance on physical sensor data or the ESP32-S3. Target 3 also has one 8-bit answer change against float, while Target 4's measured accuracy is non-monotonic. Later comparisons must retain the fixed held-out examples, record predictions before testing, and preserve model versions and settings.
 
-Target 3 is next: implement the symmetric per-tensor quantiser, calibrated activation ranges, int32 bias, and integer-only forward pass, then compare its 8-bit outputs with the float model before continuing. The repository's local Python syntax and notebook/project-file checks passed after correcting the `compileall` option. A GitHub-hosted workflow run is still pending. Targets 3–9 and the final review remain submission gates.
+Target 5 is next: implement fake quantisation with a straight-through estimator and compare QAT with the measured PTQ baselines. The repository's local Python syntax and notebook/project-file checks passed after correcting the compileall option; the GitHub-hosted workflow run remains pending. Targets 5–9, board measurements, and the final review remain submission gates.

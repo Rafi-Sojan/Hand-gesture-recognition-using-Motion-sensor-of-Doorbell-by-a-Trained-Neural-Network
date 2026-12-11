@@ -1,0 +1,25 @@
+{
+  "team": 24,
+  "held_out_windows": 120,
+  "weight_bits": [
+    8,
+    6,
+    4,
+    3,
+    2
+  ],
+  "plots": [
+    "artifacts/target_4/plots/accuracy_and_float_agreement.png",
+    "artifacts/target_4/plots/per_class_accuracy.png",
+    "artifacts/target_4/plots/confusion_matrices_by_bits.png",
+    "artifacts/target_4/plots/weight_error_and_sparsity.png",
+    "artifacts/target_4/plots/storage_by_weight_bits.png",
+    "artifacts/target_4/plots/accuracy_vs_storage.png",
+    "artifacts/target_4/plots/accuracy_vs_float_agreement.png"
+  ],
+  "plot_data": [
+    "per_class_accuracy.csv",
+    "weight_error_by_bits.csv",
+    "storage_comparison.csv"
+  ]
+}

@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   validate:
-    name: Validate source and notebook
+    name: Validate source, notebook, and target evidence
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -22,7 +22,7 @@ jobs:
           python-version: "3.12"
 
       - name: Check Python syntax
-        run: python -m compileall -q src
+        run: python -m compileall -q src tests/test_plot.py
 
       - name: Validate notebook and project layout
         run: |
@@ -42,10 +42,52 @@ jobs:
               "src/doorbell_gesture/mlp.h",
               "src/doorbell_gesture/model.h",
               "tests/.gitkeep",
+              "tests/test_plot.py",
               "artifacts/target_1/gestures.png",
               "artifacts/target_2/float_baseline_metrics.json",
               "artifacts/target_2/confusion_matrix.csv",
               "artifacts/models/model_float.npz",
+              "docs/target_3/target_3.md",
+              "docs/target_3/measurer.md",
+              "docs/target_3/skeptic.md",
+              "artifacts/target_3/quantization_summary.json",
+              "artifacts/target_3/layer_quantization_metrics.csv",
+              "artifacts/target_3/activation_calibration_coverage.csv",
+              "artifacts/target_3/per_window_predictions.csv",
+              "artifacts/target_3/plot_manifest.json",
+              "artifacts/target_3/plots/weights_float_vs_ptq8.png",
+              "artifacts/target_3/plots/weight_error_vs_half_step.png",
+              "artifacts/target_3/plots/weight_error_distribution.png",
+              "artifacts/target_3/plots/activation_calibration_coverage.png",
+              "artifacts/target_3/plots/accuracy_and_agreement.png",
+              "artifacts/target_3/plots/confusion_float_vs_ptq8.png",
+              "docs/target_4/target_4.md",
+              "docs/target_4/measurer.md",
+              "docs/target_4/skeptic.md",
+              "artifacts/target_4/ptq_results.json",
+              "artifacts/target_4/ptq_results.csv",
+              "artifacts/target_4/ptq_accuracy.svg",
+              "artifacts/target_4/per_class_accuracy.csv",
+              "artifacts/target_4/weight_error_by_bits.csv",
+              "artifacts/target_4/storage_comparison.csv",
+              "artifacts/target_4/plot_manifest.json",
+              "artifacts/target_4/plots/accuracy_and_float_agreement.png",
+              "artifacts/target_4/plots/per_class_accuracy.png",
+              "artifacts/target_4/plots/confusion_matrices_by_bits.png",
+              "artifacts/target_4/plots/weight_error_and_sparsity.png",
+              "artifacts/target_4/plots/storage_by_weight_bits.png",
+              "artifacts/target_4/plots/accuracy_vs_storage.png",
+              "artifacts/target_4/plots/accuracy_vs_float_agreement.png",
+              "artifacts/target_4/confusion_matrix_ptq8.csv",
+              "artifacts/target_4/confusion_matrix_ptq6.csv",
+              "artifacts/target_4/confusion_matrix_ptq4.csv",
+              "artifacts/target_4/confusion_matrix_ptq3.csv",
+              "artifacts/target_4/confusion_matrix_ptq2.csv",
+              "artifacts/models/model_ptq8.npz",
+              "artifacts/models/model_ptq6.npz",
+              "artifacts/models/model_ptq4.npz",
+              "artifacts/models/model_ptq3.npz",
+              "artifacts/models/model_ptq2.npz",
           ]
           missing = [path for path in required if not Path(path).is_file()]
           if missing:
