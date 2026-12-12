@@ -1,0 +1,21 @@
+{
+  "target": 6,
+  "team": 24,
+  "plots": [
+    "artifacts/target_6/plots/kernel_reference_agreement.png",
+    "artifacts/target_6/plots/board_confusion_matrices.png",
+    "artifacts/target_6/plots/score_margin_vs_correctness.png"
+  ],
+  "plot_data": [
+    "board_accuracy.csv",
+    "kernel_reference_agreement.csv",
+    "board_confusion_long.csv"
+  ],
+  "held_out_windows": 120,
+  "models": [
+    "float",
+    "ptq8",
+    "ptq2",
+    "qat2"
+  ]
+}

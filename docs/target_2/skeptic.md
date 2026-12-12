@@ -15,7 +15,7 @@ The train and test lists use separate ordering keys, and `get_window` adds disti
 
 ## 3. Plot-by-plot skeptical review
 
-No figure was generated for this target; review the measured report and [`confusion_matrix.csv`](../../artifacts/target_2/confusion_matrix.csv).
+The generated confusion/recall and layer-parameter plots were checked against [`confusion_matrix.csv`](../../artifacts/target_2/confusion_matrix.csv) and [`parameter_breakdown.csv`](../../artifacts/target_2/parameter_breakdown.csv). Both are embedded in the [Target 2 report](target_2.md).
 
 ### 3.1 Accuracy resolution and uncertainty
 

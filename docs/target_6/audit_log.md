@@ -1,5 +1,11 @@
 # Audit Log — Target 6
 
-No work recorded yet.
 - **2026-12-10:** Reformatted Target 6 to the threshold-analysis mission-report layout and added separate Measurer/Skeptic reports; pending measurements remain unclaimed.
 - **2026-12-10:** Matched the report structure to the threshold-analysis reference: retained the eight numbered sections and role-action table, added supporting-data notes, and aligned separate Measurer/Skeptic report headers and role lines. No pending target measurements were presented as completed.
+- **2026-12-12:** Prepared the four requested Team 24 archives: float, PTQ8, PTQ2, and QAT2. The exporter accepted all four when writing headers to temporary files; the repository's demo `model.h` was not overwritten.
+- **2026-12-12:** Scanned Windows serial-port/device enumeration after the user indicated the ESP32-S3 was connected. No COM port or serial device was exposed. Recorded this preflight state in `artifacts/target_6/preflight.json`; no board results, upload, answer comparison, memory-placement measurement, or kernel-timing measurement was claimed.
+- **2026-12-12:** The ESP32-S3 appeared as COM7. Confirmed ESP32-S3 Dev Module, USB CDC On Boot enabled, OPI PSRAM, 240 MHz CPU, and 8 MB PSRAM. Compiled and hash-verified uploads for float, PTQ8, PTQ2, and QAT2; the board's INFO response identified each intended archive before its run.
+- **2026-12-12:** Diagnosed a partial USB CDC receive on a full-size host frame. Verified that paced 64-byte writes with a 5 ms delay yield complete frames, then updated `src/board_link.py` to use the paced write.
+- **2026-12-12:** Completed all four 120-window board runs and warm/cold placement benchmarks. C-kernel accuracy was 95.0%, 94.2%, 57.5%, and 89.2%; each C answer set matched the same-window NumPy reference on 120/120. PTQ2/QAT2 ANSI and SIMD measured 62.5%/90.0%, respectively. Saved per-model results and accuracy data/plot under `artifacts/target_6/`.
+- **2026-12-12:** Updated the Target 6 report, Measurer and Skeptic reports, README target status, and commitment memo; recorded that board tests replay deterministic synthetic windows and do not represent a live sensor capture. No Target 6 LLM-log entry was added.
+- **2026-12-12:** Added and explained kernel/reference parity, cross-model confusion, and score-margin plots; updated board evidence links and the role reviews. The plot pass did not rerun or change the board measurements.

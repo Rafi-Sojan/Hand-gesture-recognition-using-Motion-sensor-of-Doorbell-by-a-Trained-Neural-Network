@@ -1,5 +1,6 @@
 # Audit Log — Target 7
 
-No work recorded yet.
 - **2026-12-10:** Reformatted Target 7 to the threshold-analysis mission-report layout and added separate Measurer/Skeptic reports; pending measurements remain unclaimed.
 - **2026-12-10:** Matched the report structure to the threshold-analysis reference: retained the eight numbered sections and role-action table, added supporting-data notes, and aligned separate Measurer/Skeptic report headers and role lines. No pending target measurements were presented as completed.
+- **2026-12-12:** Analyzed saved Target 6 placements; generated warm/cold latency, cold/warm delta, and capacity plots plus CSV summaries. Updated the target, Measurer, and Skeptic reports. All four board-tested models fit each placement; SRAM was fastest. No new board run was made.
+- **2026-12-12:** Followed the README timing clue with two consecutive QAT8 runs on COM7 (200 warm/100 cold repetitions each). Both retained 95.83% accuracy and 120/120 parity for C/ANSI/SIMD; the maximum paired latency-average delta was 0.07 µs across 18 cells. Saved both JSONs and a paired timing CSV under `artifacts/target_9/`, updated role reports, and recorded that these same-session repeats do not establish independent-session variability. The README prediction clue was encountered after Target 7/8 results were already visible; the retrospective forecast is labeled as such in `docs/llm_log.md`.

@@ -28,7 +28,7 @@ The model will be deployed on ESP32-S3, the model weights shall be quantised the
 | `src/board_link.py` | Serial board interface | Sends commands and streams sensor windows |
 | `src/run_on_board.py` | Board measurement runner | Records accuracy and timing results |
 | `artifacts/` | Generated plots, model archives, and measurements | Keeps reusable outputs grouped by target and model |
-| `tests/test_plot.py` | Target 3 and 4 plot/data generator and evidence check | Run `python tests/test_plot.py` to rebuild 13 figures and verify saved counts/confusions |
+| `tests/test_plot.py` | Project-wide plot generator with Target 3/4 evidence checks | Run `python tests/test_plot.py` to rebuild 32 figures from saved data and verify Target 3/4 counts/confusions |
 | `TEAMS.csv` | Team assignment list | Provides team numbers for the assignment |
 | `docs/` | Target reports and supporting evidence | Records progress and measurements |
 ---
@@ -52,8 +52,7 @@ The model will be deployed on ESP32-S3, the model weights shall be quantised the
    python src/board_link.py --port <PORT> info
    python src/run_on_board.py --team <your team> --port <PORT>
    ```
-   You should see `model demo`, then accuracy and timing lines. Do this **on day one**, so
-   board problems do not surprise you at the end.
+   A fresh demo upload may report `model demo`; after exporting and uploading a candidate, INFO should report that model name, followed by accuracy and timing lines. Do this **on day one**, so board problems do not surprise you at the end.
 
 ---
 
@@ -69,26 +68,28 @@ your report.
   ranges, an int32 bias, and an **integer-only forward pass**: the same maths the board runs.
   At 8 bits it must agree with the float model. If it does not, find the bug before going on.
 - [x] **4. How low can you go?** PTQ at 8, 6, 4, 3 and 2-bit weights. Predict first, then measure.
-- [ ] **5. The rescue** (TODO 4). `fake_quant` with the straight-through estimator, then
+- [x] **5. The rescue** (TODO 4). `fake_quant` with the straight-through estimator, then
   quantisation-aware training. One plot of PTQ and QAT against bits.
-- [ ] **6. Onto the board.** Four models: `float`, `ptq8`, `ptq2`, `qat2`. For each one:
+- [x] **6. Onto the board.** Measured `float`, `ptq8`, `ptq2`, and `qat2` on the ESP32-S3 at COM7. The C-kernel outputs matched the NumPy reference on 120/120 windows for every model. Accuracy was 95.0%, 94.2%, 57.5%, and 89.2%, respectively; QAT2 reached 90.0% with ANSI and SIMD. Results and plots are in [`docs/target_6/target_6.md`](docs/target_6/target_6.md) and `artifacts/target_6/`. To repeat a run, for each model:
   ```
-  python src/export_model.py artifacts/models/model_ptq8.npz
+  python src/export_model.py artifacts/models/model_<candidate>.npz
   (upload src/doorbell_gesture/doorbell_gesture.ino)
   python src/run_on_board.py --team <your team> --port <PORT>
   ```
   `src/run_on_board.py` streams your 120 test windows to the board as if they came from the
   sensor, records every answer, and runs all the timing experiments for tasks 7 and 8.
-  It saves `artifacts/target_6/results_<model>.json`. You also check that the board gives the **same answers
-  as your own `int_forward`**.
-- [ ] **7. Where does the model live?** The weights in **flash**, then copied to **internal SRAM**,
+  It saves `artifacts/target_6/results_<model>.json`, including the NumPy C-reference predictions and parity counts for every available kernel.
+- [x] **7. Where does the model live?** The weights in **flash**, then copied to **internal SRAM**,
   then to **PSRAM**, each timed warm (cache full) and cold (cache emptied first). Which
-  models fit where, and why the times differ.
-- [ ] **8. Faster maths.** For int8 models, three kernels: your plain loop (`c`), Espressif's
+  models fit where, and why the times differ. All tested placements fit; SRAM was fastest,
+  and cold/warm changes ranged from -0.06% to +0.34%. See [Target 7 analysis](docs/target_7/target_7.md).
+- [x] **8. Faster maths.** For int8 models, three kernels: your plain loop (`c`), Espressif's
   ESP-NN in portable C (`ansi`), and ESP-NN using the S3's vector instructions (`simd`).
-  Speed-up, and why the answers are not always identical.
-- [ ] **9. The verdict.** One table and one plot: every version against size, speed and accuracy.
-  Which would you ship, with which placement and kernel, and why?
+  SIMD was fastest at all placements across the ten quantized versions; the report separates speed-up from changed answers.
+  See [Target 8 analysis](docs/target_8/target_8.md).
+- [x] **9. The verdict.** All 11 saved versions were compared by host and board accuracy, actual
+  model size, and measured board latency. The best measured result is QAT8 in SRAM with SIMD:
+  95.8% board accuracy at 753.38 µs. See [Target 9 comparison](docs/target_9/target_9.md).
 
 You can also try the board by hand: `python src/board_link.py --port <PORT> send "PLACE psram"`,
 `send "KERNEL simd"`, `send "BENCH n=500 cold=1"`. The commands are listed at the top of

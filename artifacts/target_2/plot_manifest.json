@@ -1,0 +1,13 @@
+{
+  "target": 2,
+  "team": 24,
+  "plots": [
+    "artifacts/target_2/plots/confusion_and_class_recall.png",
+    "artifacts/target_2/plots/parameter_breakdown.png"
+  ],
+  "plot_data": [
+    "parameter_breakdown.csv",
+    "confusion_matrix.csv"
+  ],
+  "held_out_windows": 120
+}

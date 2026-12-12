@@ -1,0 +1,11 @@
+model,kernel,host_reference_matches,total,agreement_percent
+float,c,120,120,100.0
+ptq8,c,120,120,100.0
+ptq2,c,120,120,100.0
+qat2,c,120,120,100.0
+ptq8,ansi,120,120,100.0
+ptq2,ansi,109,120,90.83333333333333
+qat2,ansi,119,120,99.16666666666667
+ptq8,simd,120,120,100.0
+ptq2,simd,109,120,90.83333333333333
+qat2,simd,119,120,99.16666666666667

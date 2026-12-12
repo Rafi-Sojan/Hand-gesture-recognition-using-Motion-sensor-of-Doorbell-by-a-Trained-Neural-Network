@@ -1,0 +1,31 @@
+{
+  "team": 24,
+  "checked_on": "2026-12-12",
+  "candidate_models": ["float", "ptq8", "ptq2", "qat2"],
+  "exporter_validation": "passed; each model header was exported and the corresponding firmware upload was hash verified",
+  "serial_port": {
+    "port": "COM7",
+    "description": "USB Serial Device (COM7)",
+    "board": "ESP32-S3 Dev Module",
+    "usb_cdc_on_boot": "enabled",
+    "flash_size_mb": 16,
+    "psram": "OPI, 8 MB reported by INFO",
+    "cpu_mhz": 240
+  },
+  "board_measurement_status": "complete",
+  "board_results_written": [
+    "artifacts/target_6/results_float.json",
+    "artifacts/target_6/results_ptq8.json",
+    "artifacts/target_6/results_ptq2.json",
+    "artifacts/target_6/results_qat2.json"
+  ],
+  "c_kernel_host_parity": {
+    "float": "120/120",
+    "ptq8": "120/120",
+    "ptq2": "120/120",
+    "qat2": "120/120"
+  },
+  "current_firmware_model_header": "src/doorbell_gesture/model.h exports model_qat2.npz; COM7 INFO reports qat2",
+  "usb_stream_note": "Initial unpaced bulk frame was truncated; 64-byte chunks paced by 5 ms completed without loss and are now used by src/board_link.py",
+  "capture_note": "The board received deterministic synthetic Team 24 held-out windows over USB CDC; no live IMU capture was made"
+}

@@ -125,7 +125,7 @@ static void cmdStream(Stream &s) {
   s.printf("READY window=%d channels=%d bytes=%u place=%s kernel=%s\n", MODEL_WINDOW, MODEL_CH, (unsigned)WIN_BYTES, placeName, KERNEL_NAMES[kernel]);
   static uint8_t buf[9 + MAX_PAYLOAD + 4];
   size_t have = 0; uint32_t lastByte = millis();
-  uint32_t ok = 0, badCrc = 0, badLen = 0, nPred = 0, maxUs = 0; uint64_t sumUs = 0;
+  uint32_t ok = 0, badCrc = 0, badLen = 0, nPred = 0, maxUs = 0, rxBytes = 0; uint64_t sumUs = 0;
   const char *why = "timeout";
   while (millis() - lastByte < 3000) {
     int av = s.available();
@@ -133,6 +133,7 @@ static void cmdStream(Stream &s) {
     lastByte = millis();
     if (have < 2) {                                      // hunt for A5 5A
       int b = s.read(); if (b < 0) continue;
+      rxBytes++;
       if (have == 0 && b == 0xA5) buf[have++] = b;
       else if (have == 1 && b == 0x5A) buf[have++] = b;
       else have = (b == 0xA5) ? 1 : 0;
@@ -140,7 +141,8 @@ static void cmdStream(Stream &s) {
     }
     size_t need = 9;
     if (have >= 9) { uint16_t len; memcpy(&len, buf + 7, 2); if (len > MAX_PAYLOAD) { badLen++; have = 0; continue; } need = 9 + len + 4; }
-    have += s.readBytes(buf + have, min((size_t)av, need - have));
+    size_t got = s.readBytes(buf + have, min((size_t)av, need - have));
+    have += got; rxBytes += got;
     if (have < 9 || have < need || need == 9) continue;
     uint16_t len; uint32_t seq, crc; memcpy(&len, buf + 7, 2); memcpy(&seq, buf + 3, 4); memcpy(&crc, buf + 9 + len, 4);
     char type = buf[2]; have = 0;
@@ -158,9 +160,10 @@ static void cmdStream(Stream &s) {
     nPred++; sumUs += us; if (us > maxUs) maxUs = us;
   }
   char txt[200];
-  int n = snprintf(txt, sizeof txt, "why=%s frames_ok=%u bad_crc=%u bad_len=%u predictions=%u invoke_avg_us=%u invoke_max_us=%u place=%s kernel=%s",
+  int n = snprintf(txt, sizeof txt, "why=%s frames_ok=%u bad_crc=%u bad_len=%u predictions=%u invoke_avg_us=%u invoke_max_us=%u rx_bytes=%u partial=%u place=%s kernel=%s",
                    why, (unsigned)ok, (unsigned)badCrc, (unsigned)badLen, (unsigned)nPred,
-                   nPred ? (unsigned)(sumUs / nPred) : 0, (unsigned)maxUs, placeName, KERNEL_NAMES[kernel]);
+                   nPred ? (unsigned)(sumUs / nPred) : 0, (unsigned)maxUs, (unsigned)rxBytes, (unsigned)have,
+                   placeName, KERNEL_NAMES[kernel]);
   sendFrame(s, 'S', 0, (const uint8_t *)txt, n);
 }
 

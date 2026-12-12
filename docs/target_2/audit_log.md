@@ -6,3 +6,4 @@
 - **2026-12-10:** Ran the provided Team 24 float-model cell: 114/120 held-out correct (95.0%), 40,742 parameters, and 165,446-byte `model_float.npz`. Saved metrics and confusion counts. Checked train-only normalization, balanced separate split generation, and archive array shapes.
 - **2026-12-10:** Moved the float model to `artifacts/models/model_float.npz` and measurement files to `artifacts/target_2/`; updated report links, README, and future notebook output paths.
 - **2026-12-10:** Expanded the Skeptic review: checked split keys and training-only normalization, quantified the 0.83-point aggregate/5-point class score steps, added a conditional Wilson interval, and documented knock-to-idle and deployment-evidence limits.
+- **2026-12-12:** Generated and embedded held-out confusion/recall and layer-parameter breakdown plots; saved parameter CSV and plot manifest; updated Measurer/Skeptic reviews with class errors and layer shares.

@@ -1,11 +1,11 @@
-"""Generate and validate the evidence plots for Targets 3 and 4.
+"""Generate the project-wide target plots and validate Target 3/4 evidence.
 
 Run from the repository root with:
     python tests/test_plot.py
 
-The script reads the saved Team 24 float/PTQ archives and deterministic dataset,
-checks its predictions against the recorded confusion matrices/results, writes
-plot-ready CSV/JSON diagnostics, and saves PNGs under artifacts/target_{3,4}/plots.
+The script regenerates plots for Targets 1–9 from saved Team 24 synthetic data,
+model archives, and board results. Its Target 3/4 evidence helpers recompute
+predictions and check them against the saved confusion matrices and results.
 """
 
 from __future__ import annotations
@@ -522,7 +522,7 @@ def plot_target_4(data, activation_rows, weight_rows, class_rows, storage_rows):
     return paths
 
 
-def main():
+def _generate_targets_3_4():
     data = load_evidence()
     data["float_archive_bytes"] = (ROOT / "artifacts/models/model_float.npz").stat().st_size
     activation_rows, weight_rows, class_rows, storage_rows = save_plot_data(data)
@@ -549,4 +549,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    from _plot_all_targets import main as generate_all_targets
+
+    generate_all_targets()

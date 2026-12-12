@@ -1,7 +1,6 @@
 {
+  "target": 3,
   "team": 24,
-  "calibration_windows": 300,
-  "held_out_windows": 120,
   "plots": [
     "artifacts/target_3/plots/weights_float_vs_ptq8.png",
     "artifacts/target_3/plots/weight_error_vs_half_step.png",
@@ -13,5 +12,7 @@
   "plot_data": [
     "per_window_predictions.csv",
     "activation_calibration_coverage.csv"
-  ]
+  ],
+  "calibration_windows": 300,
+  "held_out_windows": 120
 }

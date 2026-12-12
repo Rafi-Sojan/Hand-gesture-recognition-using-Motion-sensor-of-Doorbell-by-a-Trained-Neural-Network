@@ -1,0 +1,23 @@
+{
+  "target": 9,
+  "team": 24,
+  "plots": [
+    "artifacts/target_9/plots/deployment_tradeoffs.png"
+  ],
+  "plot_data": [
+    "deployment_comparison.csv"
+  ],
+  "board_measured_models": [
+    "float",
+    "ptq8",
+    "ptq6",
+    "ptq4",
+    "ptq3",
+    "ptq2",
+    "qat8",
+    "qat6",
+    "qat4",
+    "qat3",
+    "qat2"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "target": 5,
+  "team": 24,
+  "plots": [
+    "artifacts/target_5/plots/ptq_qat_accuracy_agreement_storage.png",
+    "artifacts/target_5/plots/classwise_qat_gain.png",
+    "artifacts/target_5/plots/qat_confusion_matrices.png"
+  ],
+  "plot_data": [
+    "qat_results.csv",
+    "classwise_comparison.csv",
+    "confusion_matrix_qat2.csv"
+  ],
+  "held_out_windows": 120,
+  "weight_bits": [
+    8,
+    6,
+    4,
+    3,
+    2
+  ]
+}

@@ -1,13 +1,6 @@
 {
+  "target": 4,
   "team": 24,
-  "held_out_windows": 120,
-  "weight_bits": [
-    8,
-    6,
-    4,
-    3,
-    2
-  ],
   "plots": [
     "artifacts/target_4/plots/accuracy_and_float_agreement.png",
     "artifacts/target_4/plots/per_class_accuracy.png",
@@ -21,5 +14,13 @@
     "per_class_accuracy.csv",
     "weight_error_by_bits.csv",
     "storage_comparison.csv"
+  ],
+  "held_out_windows": 120,
+  "weight_bits": [
+    8,
+    6,
+    4,
+    3,
+    2
   ]
 }

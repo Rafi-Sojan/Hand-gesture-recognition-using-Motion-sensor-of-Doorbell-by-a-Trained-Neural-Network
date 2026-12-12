@@ -1,0 +1,15 @@
+{
+  "target": 1,
+  "team": 24,
+  "plots": [
+    "artifacts/target_1/plots/class_motion_profiles.png",
+    "artifacts/target_1/plots/class_channel_activity.png",
+    "artifacts/target_1/plots/window_feature_distributions.png",
+    "artifacts/target_1/plots/channel_correlation_by_gesture.png"
+  ],
+  "plot_data": [
+    "window_features.csv"
+  ],
+  "train_windows_per_gesture": 100,
+  "sample_rate_hz": 50
+}

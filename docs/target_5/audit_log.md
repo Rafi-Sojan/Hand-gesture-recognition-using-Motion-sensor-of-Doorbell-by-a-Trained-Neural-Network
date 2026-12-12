@@ -1,5 +1,10 @@
 # Audit Log — Target 5
 
-No work recorded yet.
 - **2026-12-10:** Reformatted Target 5 to the threshold-analysis mission-report layout and added separate Measurer/Skeptic reports; pending measurements remain unclaimed.
 - **2026-12-10:** Matched the report structure to the threshold-analysis reference: retained the eight numbered sections and role-action table, added supporting-data notes, and aligned separate Measurer/Skeptic report headers and role lines. No pending target measurements were presented as completed.
+- **2026-12-12:** Implemented symmetric fake quantization in the notebook with floor-plus-half rounding, clipping, scalar/range validation, and identity straight-through gradient. Recorded numeric QAT forecast thresholds before measurement.
+- **2026-12-12:** Reproduced the saved float baseline exactly from the notebook's seeded 60-epoch training procedure; all parameters matched the archived Target 2 model. Regenerated training-only activation calibration and matched Target 3.
+- **2026-12-12:** Fine-tuned the saved model for 15 epochs at 8/6/4/3/2 bits and evaluated the quantized models on the same 120 held-out windows. QAT accuracy was 95.8/95.0/94.2/95.8/89.2%; PTQ2 was 57.5%. Saved five model archives, result CSV/JSON, confusion matrices, comparison plot, and manifest.
+- **2026-12-12:** At the host-results review point, recorded that QAT2 gains 31.7 percentage points but remains below float at 89.2%, uses the reused split, and had no board-parity evidence yet. The exporter accepted QAT2.
+- **2026-12-12:** Target 6 later measured the selected QAT2 archive on the ESP32-S3. The C path matched the NumPy reference on 120/120 windows at 107/120 accuracy; ANSI/SIMD reached 108/120. Added this cross-target evidence to the Target 5 report while retaining the fixed-split limitation.
+- **2026-12-12:** Added accuracy/agreement/storage, classwise-gain, and confusion-matrix comparisons; updated the Target 5 report and role reviews with class-level gains and the unchanged int8 archive-size limitation.

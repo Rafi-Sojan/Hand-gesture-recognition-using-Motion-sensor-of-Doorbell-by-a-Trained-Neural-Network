@@ -1,0 +1,12 @@
+model,family,bits,host_accuracy,archive_bytes,board_measured,firmware_model_bytes,board_c_accuracy,board_ansi_accuracy,board_simd_accuracy,best_board_kernel,best_board_placement,best_board_warm_us,board_accuracy_at_best,board_host_parity_at_best,host_reference_c_matches,host_reference_ansi_matches,host_reference_simd_matches
+float,float,32,0.95,165446,True,162968,0.95,,,c,sram,2241.66,0.95,120,120,,
+ptq8,ptq,8,0.9416666666666667,45296,True,41048,0.9417,0.9417,0.9417,simd,sram,753.46,0.9417,120,120,120,120
+ptq6,ptq,6,0.95,45296,True,41048,0.95,0.95,0.95,simd,sram,753.39,0.95,120,120,120,120
+ptq4,ptq,4,0.9166666666666666,45296,True,41048,0.9167,0.9167,0.9167,simd,sram,753.42,0.9167,119,120,119,119
+ptq3,ptq,3,0.9333333333333333,45296,True,41048,0.9333,0.9167,0.9167,simd,sram,753.4,0.9167,118,120,118,118
+ptq2,ptq,2,0.575,45296,True,41048,0.575,0.625,0.625,simd,sram,753.45,0.625,109,120,109,109
+qat8,qat,8,0.9583333333333334,45296,True,41048,0.9583,0.9583,0.9583,simd,sram,753.38,0.9583,120,120,120,120
+qat6,qat,6,0.95,45296,True,41048,0.95,0.95,0.95,simd,sram,753.42,0.95,120,120,120,120
+qat4,qat,4,0.9416666666666667,45296,True,41048,0.9417,0.9417,0.9417,simd,sram,753.39,0.9417,120,120,120,120
+qat3,qat,3,0.9583333333333334,45296,True,41048,0.9583,0.95,0.95,simd,sram,753.38,0.95,119,120,119,119
+qat2,qat,2,0.8916666666666667,45296,True,41048,0.8917,0.9,0.9,simd,sram,753.4,0.9,119,120,119,119

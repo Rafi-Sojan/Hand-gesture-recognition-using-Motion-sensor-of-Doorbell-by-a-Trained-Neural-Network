@@ -75,6 +75,18 @@ class Board:
         if zlib.crc32(hdr + payload) != crc: raise IOError("bad CRC from the board")
         return kind, seq, payload
 
+    def _write_frame(self, packet):
+        # Native USB CDC boards can silently drop a large host write while the
+        # sketch is servicing the same CDC endpoint. Pace short packets so the
+        # ESP32-S3 receive queue can drain before the next USB transfer.
+        chunk_size = 64
+        for start in range(0, len(packet), chunk_size):
+            chunk = packet[start:start + chunk_size]
+            written = self.s.write(chunk)
+            if written != len(chunk): raise IOError(f"short serial write: {written}/{len(chunk)} bytes")
+            self.s.flush()
+            time.sleep(0.005)
+
     def stream(self, windows):
         """Send windows one by one; return [{'cls', 'us', 'scores'}] in the same order, plus the summary text."""
         r = self.cmd("STREAM")
@@ -82,12 +94,12 @@ class Board:
         out = []
         for i, w in enumerate(windows):
             w = np.asarray(w, dtype="<i2")
-            self.s.write(frame("D", i, w.tobytes()))
+            self._write_frame(frame("D", i, w.tobytes()))
             kind, seq, p = self._read_frame()
             if kind != "P" or seq != i: raise IOError(f"expected prediction {i}, got {kind} {seq}")
             us, cls, n = struct.unpack("<IBB", p[4:10])
             out.append(dict(cls=cls, us=us, scores=list(struct.unpack(f"<{n}f", p[10:10 + 4 * n]))))
-        self.s.write(frame("E", len(windows)))
+        self._write_frame(frame("E", len(windows)))
         kind, _, p = self._read_frame()
         return out, p.decode(errors="replace")
 

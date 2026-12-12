@@ -1,0 +1,26 @@
+{
+  "target": 7,
+  "team": 24,
+  "plots": [
+    "artifacts/target_7/plots/placement_warm_latency.png",
+    "artifacts/target_7/plots/placement_cold_latency.png",
+    "artifacts/target_7/plots/cold_warm_percentage_change.png",
+    "artifacts/target_7/plots/placement_capacity.png"
+  ],
+  "plot_data": [
+    "placement_summary.csv",
+    "cold_warm_change.csv",
+    "placement_capacity.csv"
+  ],
+  "models": [
+    "float",
+    "ptq8",
+    "ptq2",
+    "qat2"
+  ],
+  "placements": [
+    "flash",
+    "sram",
+    "psram"
+  ]
+}

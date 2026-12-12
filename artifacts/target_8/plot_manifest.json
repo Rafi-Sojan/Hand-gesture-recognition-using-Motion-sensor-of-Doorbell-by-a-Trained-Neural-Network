@@ -1,0 +1,21 @@
+{
+  "target": 8,
+  "team": 24,
+  "plots": [
+    "artifacts/target_8/plots/kernel_speedups.png",
+    "artifacts/target_8/plots/kernel_accuracy_and_agreement.png"
+  ],
+  "plot_data": [
+    "kernel_summary.csv"
+  ],
+  "models": [
+    "ptq8",
+    "ptq2",
+    "qat2"
+  ],
+  "kernels": [
+    "c",
+    "ansi",
+    "simd"
+  ]
+}

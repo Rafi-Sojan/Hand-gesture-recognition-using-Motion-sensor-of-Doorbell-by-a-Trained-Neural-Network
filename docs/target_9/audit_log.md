@@ -1,5 +1,6 @@
 # Audit Log — Target 9
 
-No work recorded yet.
 - **2026-12-10:** Reformatted Target 9 to the threshold-analysis mission-report layout and added separate Measurer/Skeptic reports; pending measurements remain unclaimed.
 - **2026-12-10:** Matched the report structure to the threshold-analysis reference: retained the eight numbered sections and role-action table, added supporting-data notes, and aligned separate Measurer/Skeptic report headers and role lines. No pending target measurements were presented as completed.
+- **2026-12-12:** Joined all saved host model accuracy/archive-size results with board evidence for the four measured variants; generated the deployment trade-off plot and CSV. Added a provisional PTQ8/SRAM/SIMD recommendation and explicitly left unmeasured host-only variants as a final selection gap.
+- **2026-12-12:** Measured the seven remaining PTQ/QAT variants on COM7 with the same 240 MHz ESP32-S3 settings, 120 held-out windows, and warm/cold placement/kernel benchmarks. Verified each uploaded model identity and saved JSON results plus compile/upload logs. Regenerated the full all-11-model plot/table, updated role reviews and project status, then flashed QAT8 as the measured recommendation and confirmed `INFO` reports QAT8.

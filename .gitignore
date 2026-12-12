@@ -1,5 +1,13 @@
-// ignore the teams file
-*Teams.csv
+# Team assignment list
+/TEAMS.csv
+
+# Python caches and environments
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+
+# Local build outputs
+/build/

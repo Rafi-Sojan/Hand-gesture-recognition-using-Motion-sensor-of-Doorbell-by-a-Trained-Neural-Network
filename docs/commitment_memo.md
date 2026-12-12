@@ -2,9 +2,9 @@
 
 **To:** Team 24 and the course instructor  
 **Subject:** Gesture-recognition targets, evidence, team commitments, and next gates  
-**Status:** Targets 1–4 have been measured. Target 5 is next. Targets 5–9 and the GitHub-hosted workflow run remain pending.
+**Status:** Targets 1–9 have reports and saved evidence. The Target 9 board sweep measured all eleven model variants and selected QAT8/SRAM/SIMD as the strongest result on the supplied synthetic split. The GitHub-hosted workflow run, independent physical-sensor evaluation, and final review remain pending.
 
-This memo records the team's project commitments alongside the evidence gathered for the first four targets. Target 1 characterizes the supplied synthetic sensor signals. Target 2 establishes the float model's held-out baseline. Targets 3 and 4 compare integer-weight post-training quantisation with int32 accumulation at several weight widths on the same held-out split; hidden-layer requantisation uses float32 scaling in the plain C path. These results support the coursework sequence; they do not establish physical-sensor performance or board readiness.
+This memo records the team's project commitments alongside the evidence gathered for Targets 1–9. Target 1 characterizes the supplied synthetic sensor signals. Target 2 establishes the float model's held-out baseline. Targets 3 and 4 compare integer-weight post-training quantisation with int32 accumulation at several weight widths on the same held-out split; Target 5 compares QAT with those PTQ models. Target 6 measures float, PTQ8, PTQ2, and QAT2 on the ESP32-S3 using streamed synthetic windows. Targets 7 and 8 analyze placement and kernel effects. Target 9 measures the remaining seven models and compares all eleven candidates. QAT8/SRAM/SIMD reached 115/120 at 753.38 µs with 41,048 firmware model bytes and exact host-reference parity. The repeated synthetic split does not establish physical-sensor performance or generalization to new data.
 
 ### Project and team
 
@@ -34,6 +34,26 @@ The 8-bit PTQ model scored 113/120 (94.2%) and matched the float model's top-1 a
 
 Accuracy at 8, 6, 4, 3, and 2 bits was 94.2%, 95.0%, 91.7%, 93.3%, and 57.5%, respectively. The curve is not monotonic, and the 8-bit forecast floor was missed. Each saved NPZ archive is 45,296 bytes because the exporter keeps weights in int8 containers at every nominal precision. The smaller bit-packed counts are estimates only; no packed storage or board timing was measured. The [PTQ plot](../artifacts/target_4/ptq_accuracy.svg) and [results](../artifacts/target_4/ptq_results.csv) preserve the sweep.
 
+### Target 5 — QAT recovery
+
+The notebook's symmetric fake quantizer uses the project's half-up rounding and clipping with an identity straight-through gradient. On the fixed 120-window split, QAT accuracy at 8/6/4/3/2 bits was 95.8/95.0/94.2/95.8/89.2%. QAT2 reached 107/120 versus PTQ2's 69/120, a 31.7 percentage-point increase, but remained below the float model's 114/120. The [comparison plot](../artifacts/target_5/ptq_vs_qat.png), [measurement table](../artifacts/target_5/qat_results.csv), and [QAT2 archive](../artifacts/models/model_qat2.npz) retain the host evidence. Target 6 later ran QAT2 on the ESP32-S3; Target 9 measured the remaining QAT widths on the board. Across all measured candidates, QAT8 is the strongest deployment result: 115/120 board-correct at SRAM/SIMD, with 120/120 host-reference matches.
+
+### Target 6 — board measurements
+
+The ESP32-S3 appeared as COM7 and accepted hash-verified uploads for float, PTQ8, PTQ2, and QAT2. C-kernel board accuracies were 95.0%, 94.2%, 57.5%, and 89.2%; each matched its NumPy reference on 120/120 windows. ANSI/SIMD raised PTQ2 to 62.5% and QAT2 to 90.0%. The board replayed deterministic synthetic data over USB CDC; no live IMU capture was made. The [preflight record](../artifacts/target_6/preflight.json), [four result files](../artifacts/target_6/), and [board accuracy plot](../artifacts/target_6/board_accuracy.png) preserve the evidence.
+
+### Target 7 — memory placement
+
+The four original Target 6 board models fit in flash, SRAM, and PSRAM; the Target 9 sweep confirmed the same fit for all eleven versions. SRAM was the fastest placement for every model/kernel combination. Across all eleven, cold-minus-warm changes ranged from -0.06% to +0.34%, too small to establish a robust cache effect without repeat sessions. The [placement report](target_7/target_7.md) and [Target 9 results](../artifacts/target_9/board/) preserve the evidence.
+
+### Target 8 — inference kernels
+
+SIMD was the fastest measured int8 kernel at all placements. SRAM was the fastest placement for all eleven models; the float model uses its C-only kernel, and the ten int8 variants use SIMD at their fastest measured setting. PTQ8, PTQ6, and QAT8 preserved host-reference answers across available kernels; ANSI/SIMD changed some PTQ4, PTQ3, PTQ2, QAT3, and QAT2 answers. Those changed predictions raised or lowered accuracy depending on the model. The [kernel report](target_8/target_8.md) separates speed, reference agreement, and classification accuracy.
+
+### Target 9 — deployment comparison
+
+All eleven variants have host and board accuracy, actual archive/firmware sizes, host-reference counts, and placement/kernel timings. QAT8 in SRAM/SIMD leads: 95.8% board accuracy, 41,048 firmware model bytes, 753.38 µs warm latency, and 120/120 reference matches. Float reaches 95.0% at 162,968 bytes and 2,241.66 µs. See the [Target 9 report](target_9/target_9.md) and [comparison data](../artifacts/target_9/deployment_comparison.csv).
+
 ### Team roles and target rotation
 
 The reference role mapping assigns Rafi Sojan S as Builder, R John Niranjan as Measurer, Ram Charan Ravulapalli as Skeptic, and Shlok Chaudhary as Scribe. Named role assignments were not recorded for Targets 1 and 2. Starting with Target 3, the proposed rotation moves the previous Measurer to Builder, Skeptic to Measurer, Scribe to Skeptic, and Builder to Scribe; the four-person cycle then repeats. The team should confirm this proposed rotation before relying on it.
@@ -57,6 +77,6 @@ The separate team-wide role and commitment sign-off remains to be completed by t
 
 ### Principal risks and next gates
 
-Target 1's single-example plots do not establish class-wide variation. Target 2–4 scores use one synthetic split and do not establish performance on physical sensor data or the ESP32-S3. Target 3 also has one 8-bit answer change against float, while Target 4's measured accuracy is non-monotonic. Later comparisons must retain the fixed held-out examples, record predictions before testing, and preserve model versions and settings.
+Target 1's single-example plots do not establish class-wide variation. Targets 2–6 use one synthetic split and do not establish performance on physical sensor data or new examples. Target 3 has one 8-bit answer change against float, Target 4's measured accuracy is non-monotonic, and Target 5's QAT result uses a straight-through gradient approximation. The board C path matched the NumPy reference, but the 2-bit ANSI/SIMD kernels change some answers because of fixed-point requantization. Later comparisons must retain the fixed held-out examples, record predictions before testing, and preserve model versions and settings.
 
-Target 5 is next: implement fake quantisation with a straight-through estimator and compare QAT with the measured PTQ baselines. The repository's local Python syntax and notebook/project-file checks passed after correcting the compileall option; the GitHub-hosted workflow run remains pending. Targets 5–9, board measurements, and the final review remain submission gates.
+Targets 1–9 have documented measurements and plot analyses. QAT8/SRAM/SIMD is the measured recommendation for this synthetic split. Independent physical-sensor evaluation, the GitHub-hosted workflow run, and final review remain pending.

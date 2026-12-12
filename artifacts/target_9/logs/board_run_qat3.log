@@ -1,0 +1,28 @@
+board model: qat3 (int8, 3-bit weights), 41,048 bytes of weights and biases
+OK kernel=c
+  kernel c    : accuracy 0.958 on 120 held-out windows; host C-reference parity 120/120
+OK kernel=ansi
+  kernel ansi : accuracy 0.950 on 120 held-out windows; host C-reference parity 119/120
+OK kernel=simd
+  kernel simd : accuracy 0.950 on 120 held-out windows; host C-reference parity 119/120
+  ansi gives the same answer as c on 119/120 windows
+  simd gives the same answer as c on 119/120 windows
+  flash c     warm:    3889.8 us average (min 3885, max 3892)
+  flash c     cold:    3890.5 us average (min 3886, max 3892)
+  flash ansi  warm:    2858.9 us average (min 2855, max 2861)
+  flash ansi  cold:    2860.2 us average (min 2856, max 2861)
+  flash simd  warm:    2077.9 us average (min 2076, max 2082)
+  flash simd  cold:    2080.3 us average (min 2078, max 2085)
+  sram  c     warm:    3260.4 us average (min 3258, max 3264)
+  sram  c     cold:    3263.3 us average (min 3261, max 3267)
+  sram  ansi  warm:    2238.6 us average (min 2237, max 2242)
+  sram  ansi  cold:    2240.7 us average (min 2239, max 2244)
+  sram  simd  warm:     753.4 us average (min 750, max 755)
+  sram  simd  cold:     755.5 us average (min 752, max 757)
+  psram c     warm:    3701.4 us average (min 3695, max 3706)
+  psram c     cold:    3705.8 us average (min 3702, max 3708)
+  psram ansi  warm:    2680.0 us average (min 2676, max 2682)
+  psram ansi  cold:    2678.4 us average (min 2678, max 2679)
+  psram simd  warm:    1249.0 us average (min 1247, max 1253)
+  psram simd  cold:    1249.4 us average (min 1248, max 1253)
+saved artifacts\target_9\board\results_qat3.json

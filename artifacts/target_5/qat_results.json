@@ -1,0 +1,84 @@
+{
+  "team": 24,
+  "calibration_windows": 300,
+  "held_out_windows": 120,
+  "epochs": 15,
+  "learning_rate": 0.0003,
+  "seed": 1024,
+  "float_accuracy": 0.95,
+  "forecast_accuracy_floors": {
+    "8": 0.95,
+    "6": 0.95,
+    "4": 0.9,
+    "3": 0.85,
+    "2": 0.7
+  },
+  "forecast_qat2_min_gain_percentage_points": 10.0,
+  "results": [
+    {
+      "bits": 8,
+      "ptq_correct": 113,
+      "ptq_accuracy": 0.9416666666666667,
+      "ptq_float_agreement": 119,
+      "qat_correct": 115,
+      "qat_accuracy": 0.9583333333333334,
+      "qat_float_agreement": 117,
+      "forecast_accuracy_floor": 0.95,
+      "forecast_met": true,
+      "qat_minus_ptq_percentage_points": 1.7,
+      "qat_model_file": "artifacts/models/model_qat8.npz"
+    },
+    {
+      "bits": 6,
+      "ptq_correct": 114,
+      "ptq_accuracy": 0.95,
+      "ptq_float_agreement": 120,
+      "qat_correct": 114,
+      "qat_accuracy": 0.95,
+      "qat_float_agreement": 116,
+      "forecast_accuracy_floor": 0.95,
+      "forecast_met": true,
+      "qat_minus_ptq_percentage_points": 0.0,
+      "qat_model_file": "artifacts/models/model_qat6.npz"
+    },
+    {
+      "bits": 4,
+      "ptq_correct": 110,
+      "ptq_accuracy": 0.9166666666666666,
+      "ptq_float_agreement": 114,
+      "qat_correct": 113,
+      "qat_accuracy": 0.9416666666666667,
+      "qat_float_agreement": 117,
+      "forecast_accuracy_floor": 0.9,
+      "forecast_met": true,
+      "qat_minus_ptq_percentage_points": 2.5,
+      "qat_model_file": "artifacts/models/model_qat4.npz"
+    },
+    {
+      "bits": 3,
+      "ptq_correct": 112,
+      "ptq_accuracy": 0.9333333333333333,
+      "ptq_float_agreement": 111,
+      "qat_correct": 115,
+      "qat_accuracy": 0.9583333333333334,
+      "qat_float_agreement": 115,
+      "forecast_accuracy_floor": 0.85,
+      "forecast_met": true,
+      "qat_minus_ptq_percentage_points": 2.5,
+      "qat_model_file": "artifacts/models/model_qat3.npz"
+    },
+    {
+      "bits": 2,
+      "ptq_correct": 69,
+      "ptq_accuracy": 0.575,
+      "ptq_float_agreement": 66,
+      "qat_correct": 107,
+      "qat_accuracy": 0.8916666666666667,
+      "qat_float_agreement": 106,
+      "forecast_accuracy_floor": 0.7,
+      "forecast_met": true,
+      "qat_minus_ptq_percentage_points": 31.7,
+      "qat_model_file": "artifacts/models/model_qat2.npz"
+    }
+  ]
+}

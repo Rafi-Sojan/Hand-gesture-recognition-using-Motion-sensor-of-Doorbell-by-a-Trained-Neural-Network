@@ -26,10 +26,10 @@ Saved the baseline archive at [model_float.npz](../../artifacts/models/model_flo
 
 | Role | Work carried out |
 |---|---|
-| Builder | Ran the supplied float-model training cell for Team 24 and saved the baseline archive. |
-| Measurer | Recorded held-out accuracy, class-wise results, parameter count/size, runtime, settings, and artifact hashes. |
-| Skeptic | Checked training-only normalization, balanced held-out split, confusion counts, and single-split limitations. |
-| Scribe | Recorded the method and findings in this report, the separate role reports, data files, audit log, and project LLM log. |
+| Builder | Ran the supplied float-model training cell for Team 24, saved the baseline archive, and generated comparison figures from saved measurements. |
+| Measurer | Recorded held-out accuracy, class-wise results, parameter count/size, runtime, settings, artifact hashes, and layer parameter breakdown. |
+| Skeptic | Checked training-only normalization, balanced held-out split, confusion counts, parameter concentration, and single-split limitations. |
+| Scribe | Recorded the method, plot interpretations, evidence links, and audit trail. |
 
 ## 5. Observations
 
@@ -47,13 +47,23 @@ Saved the baseline archive at [model_float.npz](../../artifacts/models/model_flo
 | `model_float.npz` archive | 165,446 bytes |
 | Training-cell runtime | 2.655 s on this CPU environment |
 
-The six held-out errors were one wave predicted as shake, two shakes predicted as circle, and three knocks predicted as idle. No plot was required for this baseline; the per-class counts and complete confusion matrix are preserved as data.
+The six held-out errors were one wave predicted as shake, two shakes predicted as circle, and three knocks predicted as idle.
+
+![Held-out confusion matrix and per-class recall for the float model.](../../artifacts/target_2/plots/confusion_and_class_recall.png)
+
+Rows in the confusion matrix are true classes and columns are predictions. Recall is 100% for idle, circle, and tilt; 95% for wave; 90% for shake; and 85% for knock. The errors cluster in knock-to-idle, shake-to-circle, and wave-to-shake, consistent with the six error counts above. Because there are only 20 held-out windows per class, each example changes class recall by five percentage points.
+
+![Parameter count by dense layer, including weights and biases.](../../artifacts/target_2/plots/parameter_breakdown.png)
+
+The first layer holds 38,464 of 40,742 parameters (94.4%); the second holds 2,080 (5.1%), and the output layer holds 198 (0.5%). This relationship means most parameter storage and multiply-accumulate work sits in the input-to-hidden layer. The bar chart counts parameters; it does not include runtime buffers or firmware overhead.
 
 ### Supporting data
 
 - Baseline model: [model_float.npz](../../artifacts/models/model_float.npz)
 - Measurements and settings: [float_baseline_metrics.json](../../artifacts/target_2/float_baseline_metrics.json)
 - Confusion matrix (rows=true, columns=predicted): [confusion_matrix.csv](../../artifacts/target_2/confusion_matrix.csv)
+- Layer parameter counts: [parameter_breakdown.csv](../../artifacts/target_2/parameter_breakdown.csv)
+- Plot data and output index: [plot_manifest.json](../../artifacts/target_2/plot_manifest.json)
 
 ## 6. Analysis
 
@@ -65,7 +75,7 @@ The six held-out errors were one wave predicted as shake, two shakes predicted a
 | Measurement | 114/120 correct = 95.0% on the fixed held-out split. |
 | Gap | The forecast threshold was met exactly, with zero percentage-point margin; six cases were misclassified. |
 
-The error pattern is concentrated in knock-to-idle, shake-to-circle, and wave-to-shake confusions. The held-out set uses the same Team 24 generator style as training, and the pre-run 95% forecast was not a team-registered prediction, so the exact match is not independent prediction evidence. See the [Skeptic analysis](skeptic.md) for uncertainty and unresolved deployment checks.
+The error pattern is concentrated in knock-to-idle, shake-to-circle, and wave-to-shake confusions. The parameter comparison shows a strong relationship between network width and resource share: the 600-to-64 layer dominates stored parameters, while later layers are much smaller. The held-out set uses the same Team 24 generator style as training, and the pre-run 95% forecast was not a team-registered prediction, so the exact match is not independent prediction evidence. See the [Skeptic analysis](skeptic.md) for uncertainty and unresolved deployment checks.
 
 ## 7. What we learnt
 

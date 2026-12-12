@@ -22,7 +22,7 @@ jobs:
           python-version: "3.12"
 
       - name: Check Python syntax
-        run: python -m compileall -q src tests/test_plot.py
+        run: python -m compileall -q src tests/test_plot.py tests/_plot_all_targets.py
 
       - name: Validate notebook and project layout
         run: |
@@ -43,6 +43,7 @@ jobs:
               "src/doorbell_gesture/model.h",
               "tests/.gitkeep",
               "tests/test_plot.py",
+              "tests/_plot_all_targets.py",
               "artifacts/target_1/gestures.png",
               "artifacts/target_2/float_baseline_metrics.json",
               "artifacts/target_2/confusion_matrix.csv",
@@ -83,13 +84,51 @@ jobs:
               "artifacts/target_4/confusion_matrix_ptq4.csv",
               "artifacts/target_4/confusion_matrix_ptq3.csv",
               "artifacts/target_4/confusion_matrix_ptq2.csv",
+              "docs/target_5/target_5.md",
+              "docs/target_5/measurer.md",
+              "docs/target_5/skeptic.md",
+              "artifacts/target_5/qat_results.json",
+              "artifacts/target_5/qat_results.csv",
+              "artifacts/target_5/plot_manifest.json",
+              "artifacts/target_5/ptq_vs_qat.png",
+              "artifacts/target_5/confusion_matrix_qat8.csv",
+              "artifacts/target_5/confusion_matrix_qat6.csv",
+              "artifacts/target_5/confusion_matrix_qat4.csv",
+              "artifacts/target_5/confusion_matrix_qat3.csv",
+              "artifacts/target_5/confusion_matrix_qat2.csv",
+              "artifacts/models/model_qat8.npz",
+              "artifacts/models/model_qat6.npz",
+              "artifacts/models/model_qat4.npz",
+              "artifacts/models/model_qat3.npz",
+              "artifacts/models/model_qat2.npz",
+              "docs/target_6/target_6.md",
+              "docs/target_6/measurer.md",
+              "docs/target_6/skeptic.md",
+              "artifacts/target_6/preflight.json",
               "artifacts/models/model_ptq8.npz",
               "artifacts/models/model_ptq6.npz",
               "artifacts/models/model_ptq4.npz",
               "artifacts/models/model_ptq3.npz",
               "artifacts/models/model_ptq2.npz",
+              "docs/target_7/target_7.md",
+              "docs/target_8/target_8.md",
+              "docs/target_9/target_9.md",
+              "artifacts/target_9/deployment_comparison.csv",
+              "artifacts/target_9/plot_manifest.json",
+              "artifacts/target_9/plots/deployment_tradeoffs.png",
+              "artifacts/target_9/board/results_ptq6.json",
+              "artifacts/target_9/board/results_ptq4.json",
+              "artifacts/target_9/board/results_ptq3.json",
+              "artifacts/target_9/board/results_qat8.json",
+              "artifacts/target_9/board/results_qat6.json",
+              "artifacts/target_9/board/results_qat4.json",
+              "artifacts/target_9/board/results_qat3.json",
           ]
           missing = [path for path in required if not Path(path).is_file()]
           if missing:
               raise SystemExit(f"Missing expected project files: {missing}")
+
+          for path in required:
+              if path.endswith(".json"):
+                  json.loads(Path(path).read_text(encoding="utf-8"))
           PY

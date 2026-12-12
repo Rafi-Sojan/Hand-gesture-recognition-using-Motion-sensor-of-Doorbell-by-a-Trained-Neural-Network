@@ -13,7 +13,7 @@ Used the provided notebook training cell on the Team 24 synthetic split: 600 tra
 
 ## 3. Plot-by-plot observations and interpretation
 
-No plot is required for Target 2. The class counts and matrix are retained in [`confusion_matrix.csv`](../../artifacts/target_2/confusion_matrix.csv), with full settings and metrics in [`float_baseline_metrics.json`](../../artifacts/target_2/float_baseline_metrics.json).
+The confusion/recall and parameter-breakdown figures are generated from the saved matrix and architecture; full settings and metrics are in [`float_baseline_metrics.json`](../../artifacts/target_2/float_baseline_metrics.json), with layer counts in [`parameter_breakdown.csv`](../../artifacts/target_2/parameter_breakdown.csv). Both figures are embedded in the [Target 2 report](target_2.md).
 
 ### 3.1 Held-out accuracy
 
@@ -25,7 +25,7 @@ The six errors were wave -> shake (1), shake -> circle (2), and knock -> idle (3
 
 ### 3.3 Model size
 
-The architecture contains 40,742 trainable parameters, corresponding to 162,968 bytes for float32 parameters. The saved `model_float.npz` archive is 165,446 bytes, including archive metadata and normalization arrays.
+The architecture contains 40,742 trainable parameters, corresponding to 162,968 bytes for float32 parameters. The first layer has 38,464 (94.4%), the second 2,080 (5.1%), and output 198 (0.5%). The saved `model_float.npz` archive is 165,446 bytes, including archive metadata and normalization arrays.
 
 ## 4. Prediction → measurement → gap
 
