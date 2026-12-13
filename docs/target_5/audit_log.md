@@ -1,5 +1,7 @@
 # Audit Log — Target 5
 
+- **2026-12-13:** Executed all 17 code cells in `notebook/doorbell_gesture.ipynb` and saved outputs into the notebook. The first pass exposed a namespace collision: the Target 4 SVG plot assigned its y-coordinate to global `y`, replacing the class-label vector and causing QAT training to fail with an indexing error. Renamed the plotting coordinate to `plot_y`, reran successfully, reproduced the PTQ/QAT metrics, and verified all eleven regenerated models against saved board C-reference predictions (120/120 for each).
+
 - **2026-12-10:** Reformatted Target 5 to the threshold-analysis mission-report layout and added separate Measurer/Skeptic reports; pending measurements remain unclaimed.
 - **2026-12-10:** Matched the report structure to the threshold-analysis reference: retained the eight numbered sections and role-action table, added supporting-data notes, and aligned separate Measurer/Skeptic report headers and role lines. No pending target measurements were presented as completed.
 - **2026-12-12:** Implemented symmetric fake quantization in the notebook with floor-plus-half rounding, clipping, scalar/range validation, and identity straight-through gradient. Recorded numeric QAT forecast thresholds before measurement.

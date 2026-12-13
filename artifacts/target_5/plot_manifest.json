@@ -1,22 +1,24 @@
 {
-  "target": 5,
   "team": 24,
+  "calibration_windows": 300,
+  "held_out_windows": 120,
   "plots": [
-    "artifacts/target_5/plots/ptq_qat_accuracy_agreement_storage.png",
-    "artifacts/target_5/plots/classwise_qat_gain.png",
-    "artifacts/target_5/plots/qat_confusion_matrices.png"
+    "artifacts/target_5/ptq_vs_qat.png"
   ],
-  "plot_data": [
+  "data": [
     "qat_results.csv",
-    "classwise_comparison.csv",
+    "qat_results.json",
+    "confusion_matrix_qat8.csv",
+    "confusion_matrix_qat6.csv",
+    "confusion_matrix_qat4.csv",
+    "confusion_matrix_qat3.csv",
     "confusion_matrix_qat2.csv"
   ],
-  "held_out_windows": 120,
-  "weight_bits": [
-    8,
-    6,
-    4,
-    3,
-    2
+  "model_archives": [
+    "artifacts/models/model_qat8.npz",
+    "artifacts/models/model_qat6.npz",
+    "artifacts/models/model_qat4.npz",
+    "artifacts/models/model_qat3.npz",
+    "artifacts/models/model_qat2.npz"
   ]
 }

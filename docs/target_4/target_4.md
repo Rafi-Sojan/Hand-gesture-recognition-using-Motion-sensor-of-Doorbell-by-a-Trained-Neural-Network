@@ -43,6 +43,10 @@ The 2-bit symmetric representation used only `[-1, 0, 1]`. Its largest class-wis
 
 ### Plots and interpretation
 
+![Notebook PTQ held-out accuracy by nominal weight width.](../../artifacts/target_4/ptq_accuracy.svg)
+
+The notebook line chart shows accuracy across the same 120 held-out windows. The curve is non-monotonic: 6-bit scored 95.0%, above 8-bit at 94.2%, while 2-bit fell to 57.5%. These point estimates do not establish a stable ranking or an actual storage reduction.
+
 Accuracy and float-prediction agreement move differently at some widths: 6-bit matches every float answer, while 2-bit agreement drops to 55%. The Wilson intervals are pooled descriptive intervals; overlap at 8, 6, 4, and 3 bits means those point estimates do not demonstrate a stable ranking.
 
 ![Held-out accuracy with pooled Wilson intervals and agreement with float predictions across weight widths.](../../artifacts/target_4/plots/accuracy_and_float_agreement.png)

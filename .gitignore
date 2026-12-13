@@ -11,3 +11,6 @@ venv/
 
 # Local build outputs
 /build/
+
+# Temporary renders and scratch files
+/tmp/
