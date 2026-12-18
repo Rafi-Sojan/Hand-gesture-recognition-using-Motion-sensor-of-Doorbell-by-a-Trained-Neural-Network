@@ -56,7 +56,7 @@ All eleven variants have host and board accuracy, actual archive/firmware sizes,
 
 ### Team roles and target rotation
 
-The reference role mapping assigns Rafi Sojan S as Builder, R John Niranjan as Measurer, Ram Charan Ravulapalli as Skeptic, and Shlok Chaudhary as Scribe. Named role assignments were not recorded for Targets 1 and 2. Starting with Target 3, the proposed rotation moves the previous Measurer to Builder, Skeptic to Measurer, Scribe to Skeptic, and Builder to Scribe; the four-person cycle then repeats. The team should confirm this proposed rotation before relying on it.
+Rafi Sojan S provided the current report-cover role mapping on 2026-12-18: Builder Rafi Sojan S, Measurer Ram Charan Ravulapalli, Skeptic R John Niranjan, and Scribe Shlok Chaudhary. Named role assignments were not recorded for Targets 1 and 2. The target-specific role assignments below are prior proposed rotations and remain pending team confirmation.
 
 - Target 3: Builder Rafi Sojan S; Measurer R John Niranjan; Skeptic Ram Charan Ravulapalli; Scribe Shlok Chaudhary.
 - Target 4: Builder R John Niranjan; Measurer Ram Charan Ravulapalli; Skeptic Shlok Chaudhary; Scribe Rafi Sojan S.
