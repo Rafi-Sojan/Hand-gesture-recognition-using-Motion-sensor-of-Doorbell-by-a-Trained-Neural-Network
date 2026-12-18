@@ -7,9 +7,18 @@
 **Report date:** 13 December 2026  
 **Evaluation set:** 120 deterministic synthetic held-out windows
 
+| Role | Name |
+|---|---|
+| Builder | Ram Charan Ravulapalli |
+| Measurer | Shlok Chaudhary |
+| Skeptic | Rafi Sojan S |
+| Scribe | R John Niranjan |
+
+The Target 9 role rotation is proposed and awaiting team confirmation.
+
 ### Executive summary
 
-This report combines the nine target reports, their Measurer and Skeptic analyses, the notebook outputs, all reported plots, answers to Q1-Q13, and plain-language explanations of the four notebook TODO blocks. The model is a 600 -> 64 -> 32 -> 6 MLP trained on two-second windows of six accelerometer and gyroscope channels.
+This report combines the nine target reports, the Measurer and Skeptic analyses, notebook outputs, plot interpretations, answers to Q1-Q13, and project issue and repair notes. The model is a 600 -> 64 -> 32 -> 6 MLP trained on two-second windows of six accelerometer and gyroscope channels.
 
 The strongest measured deployment candidate is **QAT8 in SRAM with the ESP-NN SIMD kernel**: 115/120 correct (95.8%), 753.38 microseconds warm inference, 41,048 firmware model bytes, and 120/120 agreement with the C reference. This is the best result on the supplied fixed synthetic split; it is not evidence of performance on unseen physical gestures.
 
@@ -100,83 +109,6 @@ This original notebook view compares the first four board candidates. The final 
 
 **Cache references:** [Espressif ESP32-S3 Series Datasheet v2.2, Section 4.1.2.3](https://documentation.espressif.com/esp32_s3_datasheet_en.pdf#page=39); [ESP-IDF ESP32-S3 cache-size configuration](https://docs.espressif.com/projects/esp-idf/en/v5.3/esp32s3/api-reference/kconfig.html#config-esp32s3-data-cache-size).
 
-<!-- PAGEBREAK -->
-# The Four Notebook TODO Blocks - Plain-language walkthrough
-
-The assignment has four TODO blocks. Together they define six helper functions: `quantise_tensor`, `calibrate`, `quantise`, `quantise_input`, `int_forward`, and `fake_quant`.
-
-## TODO 1 - `quantise_tensor(W, bits)`
-
-1. Convert the incoming weight matrix to float32 so scale calculations use a consistent dtype.
-2. Reject bit widths outside 2 through 8; this keeps the quantizer inside the tested integer formats.
-3. Reject an empty tensor or non-finite weights so `max` and division cannot silently produce invalid values.
-4. Set `qmax` to `2^(bits-1)-1`; the symmetric range is `-qmax` through `+qmax`, deliberately excluding the asymmetric int8 code -128.
-5. Find the largest absolute weight. This is the value that must map to the largest signed quantized magnitude.
-6. Compute `scale = maxabs/qmax`. If all weights are zero, use scale 1 to avoid division by zero while preserving zero weights.
-7. Divide each weight by the scale, add 0.5 and floor for the project's board-matched rounding rule, clip to the legal symmetric range, and cast to int8.
-8. Return both the integer weights and their scale; the scale is needed to interpret the integer values later.
-
-## TODO 2 - `calibrate(params, Xcal)` and `quantise(params, act_max, bits)`
-
-### `calibrate`
-
-1. Reject a model with no layers.
-2. Convert calibration inputs to float32.
-3. Require a non-empty, two-dimensional, finite batch. The rows are windows and columns are flattened features.
-4. Create a list to hold one activation bound for each layer input.
-5. For each layer, record the largest absolute value currently flowing into it. Replace a zero bound with 1 so a later scale remains valid.
-6. Run the float affine layer `A @ W.T + b`, explicitly converting weights and bias to float32.
-7. Apply ReLU after hidden layers only. The resulting activations become the next layer's calibration input.
-8. Return the per-layer maxima. The notebook uses 300 training windows for this step, not held-out labels.
-
-### `quantise`
-
-1. Require one calibration maximum per layer and a supported weight width.
-2. Start an empty layer list.
-3. Pair each weight/bias layer with its input activation bound.
-4. Convert the activation bound to float32 and reject non-finite or non-positive values.
-5. Quantize the weights with `quantise_tensor`, getting integer weights and their scale.
-6. Set the int8 activation input scale to `largest/127`.
-7. Set the bias scale to `in_scale * w_scale`, the real-world value represented by one accumulator unit.
-8. Divide the float bias by that scale and round with the same half-up rule.
-9. Check the quantized bias is finite and within int32 limits. Raise an overflow error instead of wrapping a bad bias.
-10. Store `Wq`, `w_scale`, `in_scale`, and int32 `bq` in a dictionary for that layer.
-11. Return the ordered layer dictionaries; the inference function consumes them in order.
-
-## TODO 3 - `quantise_input(A, in_scale)` and `int_forward(layers, Xq)`
-
-### `quantise_input`
-
-1. Divide real input features by the first layer's input scale.
-2. Round using `floor(value + 0.5)` to match the board's half-up convention.
-3. Clip to -127 through +127 so zero stays symmetric and the value fits the chosen signed activation range.
-4. Cast to int8 for the first layer.
-
-### `int_forward`
-
-1. Convert the supplied input batch to an array; reject a non-2-D batch or an empty layer list.
-2. Require integer inputs within -127..127, then view/cast them as int8.
-3. For each layer, fetch quantized weights and bias.
-4. Require int8 weights and int32 biases, then check the input width and bias shape match that layer.
-5. Cast both activation and weights to int32 before matrix multiplication. This prevents int8 products from overflowing before the sum.
-6. Add int32 bias to the int32 dot product.
-7. For a hidden layer, compute the multiplier `in_scale * w_scale / next_in_scale` in float32.
-8. Requantize the accumulator using half-up rounding, apply ReLU by clipping to 0..127, and cast to int8 for the next layer.
-9. For the output layer, convert accumulator units back to float scores with `in_scale * w_scale` and return them for argmax/accuracy.
-10. Raise a runtime error if the layer list never reaches an output layer.
-
-## TODO 4 - `fake_quant(x, maxabs, bits)`
-
-1. Reject bit widths outside 2..8.
-2. Require a floating-point tensor; fake quantization simulates deployment rounding while keeping values trainable.
-3. Convert `maxabs` to a scalar tensor with the same dtype and device as `x`, then detach it so training does not differentiate through calibration.
-4. Require one finite, non-negative bound.
-5. Compute the symmetric integer bound `qmax`.
-6. Set the quantization step `scale = bound/qmax`; if the bound is zero, use scale 1 to avoid division by zero.
-7. Round, clip, and rescale `x` to form the quantized forward value `q`.
-8. Return `x + (q-x).detach()`: the forward pass evaluates to `q`, while the backward pass follows the identity gradient through `x`.
-
-<!-- PAGEBREAK -->
 # What broke and how it was fixed
 
 ### Notebook QAT execution
@@ -190,9 +122,6 @@ During Target 6, the first full-size USB CDC write was truncated by the receive 
 ### Two-bit PTQ accuracy
 
 PTQ2 fell to 69/120 (57.5%) because two-bit symmetric weights use only -1, 0, and +1 before scaling. QAT used fake quantization during training and recovered to 107/120 (89.2%) on the same split. The archive still stores int8 slots; QAT improved accuracy but did not implement sub-byte storage.
-
-<!-- PAGEBREAK -->
-# All Target Reports and Plot Analyses
 
 
 <!-- PAGEBREAK -->
@@ -1765,9 +1694,6 @@ QAT8 is the best measured option on this split: its 115 correct windows are one 
 - Repeat board timings to quantify session-to-session variability.
 - Evaluate QAT8 and the alternatives on a new held-out seed and physical IMU recordings before field deployment.
 - Test packed sub-byte storage only after implementing and verifying the format end to end.
-
-<!-- PAGEBREAK -->
-# Project-wide summary, commitments, and LLM log
 
 <!-- PAGEBREAK -->
 # Target Report - The Doorbell That Reads Your Hand

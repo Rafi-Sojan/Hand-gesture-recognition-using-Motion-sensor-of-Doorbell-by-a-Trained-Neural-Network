@@ -22,7 +22,7 @@ jobs:
           python-version: "3.12"
 
       - name: Check Python syntax
-        run: python -m compileall -q src tests/test_plot.py tests/_plot_all_targets.py
+        run: python -m compileall -q src tests/test_plot.py
 
       - name: Validate notebook and project layout
         run: |
@@ -43,7 +43,6 @@ jobs:
               "src/doorbell_gesture/model.h",
               "tests/.gitkeep",
               "tests/test_plot.py",
-              "tests/_plot_all_targets.py",
               "artifacts/target_1/gestures.png",
               "artifacts/target_2/float_baseline_metrics.json",
               "artifacts/target_2/confusion_matrix.csv",
